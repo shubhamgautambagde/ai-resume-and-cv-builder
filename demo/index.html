@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ResumeForge — AI Resume &amp; CV Builder (Static Demo)</title>
-<meta name="description" content="Static demo of ResumeForge, a self-hosted PHP and MySQL resume and CV builder with a guided wizard, wording suggestions you approve, job-description keyword matching, three layouts, version snapshots and private share links.">
+<title>ResumeForge — AI Resume &amp; CV Builder (Interactive Browser Demo)</title>
+<meta name="description" content="Interactive browser demo of ResumeForge — build a resume live in your browser, check job-description keyword overlap and print to PDF. ResumeForge is a self-hosted PHP and MySQL resume and CV builder with a guided wizard, wording suggestions you approve, job-description keyword matching, three layouts, version snapshots and private share links.">
 <style>
 :root{
   --royal:#1d4ed8;--indigo:#4338ca;--sky:#38bdf8;--sky-soft:#e0f2fe;
@@ -114,6 +114,7 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.03em;margin:
 
 /* ---------- Sections ---------- */
 section{padding:88px 0 8px}
+section[id]{scroll-margin-top:78px}
 .eyebrow{text-align:center;font-size:12.5px;font-weight:820;letter-spacing:.16em;text-transform:uppercase;color:var(--royal);margin:0 0 12px}
 h2{font-size:clamp(30px,4.4vw,42px);letter-spacing:-.028em;line-height:1.15;text-align:center;margin:0 auto 16px;max-width:760px;font-weight:850}
 .section-lede{text-align:center;color:var(--muted);font-size:17.5px;max-width:700px;margin:0 auto 48px}
@@ -184,6 +185,63 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
 .foot nav a:hover{color:#fff}
 .foot-base{border-top:1px solid rgba(148,184,255,.2);margin-top:36px;padding-top:22px;font-size:13.5px;color:#8494c4}
 
+
+/* ---------- Interactive browser demo ---------- */
+.demo-shell{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.demo-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;background:linear-gradient(120deg,var(--dark-2),#1e2a6b 60%,var(--indigo));color:#fff}
+.demo-bar strong{font-size:16px;letter-spacing:-.01em}
+.demo-bar span{color:var(--on-dark-muted);font-size:13.5px}
+.demo-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:0}
+.demo-form{padding:24px;border-right:1px solid var(--line);background:#fbfcff;display:grid;gap:15px;align-content:start}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:750;letter-spacing:.02em;color:#1e293b}
+.field .hintline{font-size:12.5px;color:var(--muted);font-weight:500}
+.field input,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;transition:border-color .2s ease,box-shadow .2s ease}
+.field textarea{resize:vertical;min-height:74px;line-height:1.55}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 3px rgba(56,189,248,.35)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.demo-btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:730;font-size:14.5px;padding:11px 19px;border-radius:999px;transition:transform .2s ease,filter .2s ease,background .2s ease}
+.demo-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.demo-btn.primary{background:linear-gradient(135deg,var(--royal),var(--indigo));color:#fff;box-shadow:0 12px 26px -12px rgba(29,78,216,.85)}
+.demo-btn.ghost{background:#fff;color:var(--royal);border:1.5px solid #93c5fd}
+.save-status{font-size:13px;color:var(--muted);margin:0}
+.save-status strong{color:var(--good)}
+.demo-preview{padding:24px;background:linear-gradient(180deg,#f8faff,#eef2ff);display:grid;gap:18px;align-content:start}
+.demo-preview .sheet{min-height:420px}
+.sheet .r-summary{color:#334155;font-size:14.5px;margin:10px 0 0}
+.sheet[data-layout="classic"] .r-summary{text-align:left}
+.match-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.match-box h3{margin:0;font-size:16px;letter-spacing:-.01em}
+.match-box .sub{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.match-box .meter{margin-top:14px}
+.match-box .meter-fill{transition:width .5s cubic-bezier(.22,1,.36,1)}
+.kw-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
+.kw-empty{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+@media (max-width:900px){
+  .demo-grid{grid-template-columns:1fr}
+  .demo-form{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:540px){
+  .field-row{grid-template-columns:1fr}
+  .demo-form,.demo-preview{padding:18px}
+  .demo-btn{flex:1}
+}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  header,.hero,footer{display:none!important}
+  main>section:not(#try){display:none!important}
+  #try{padding:0!important}
+  #try>*:not(.demo-shell){display:none!important}
+  .demo-bar,.demo-form,.demo-preview .tabs,.match-box{display:none!important}
+  .demo-shell{border:0!important;box-shadow:none!important;border-radius:0!important}
+  .demo-grid{display:block!important}
+  .demo-preview{padding:0!important;background:#fff!important}
+  #demoSheet{border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
 /* Reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -227,6 +285,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
       ResumeForge
     </a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#try">Try the demo</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -238,7 +297,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
 
 <div class="hero" id="top">
   <div class="wrap hero-inner">
-    <p class="pill"><span class="dot" aria-hidden="true"></span>Static demo only — the full PHP + MySQL app runs on your own hosting, not on GitHub Pages</p>
+    <p class="pill"><span class="dot" aria-hidden="true"></span>Interactive browser demo below — the full PHP + MySQL app runs on your own hosting, not on GitHub Pages</p>
     <h1>Forge a resume that reads as <span class="grad">strong as your work.</span></h1>
     <p class="lede">ResumeForge is a self-hosted AI resume &amp; CV builder: a guided wizard, wording suggestions you explicitly approve, job-description keyword matching, three layouts, and print-ready PDF output — your facts, your final say.</p>
     <div class="cta-row">
@@ -246,6 +305,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
         View source on GitHub
       </a>
+      <a class="btn btn-ghost" href="#try">Try the working demo</a>
       <a class="btn btn-ghost" href="#pricing">See pricing — Free ₹0, Pro ₹999/month</a>
     </div>
     <p class="hero-note">Core PHP 8 + MySQL, no framework. <strong>No fake AI output, no fake payment success.</strong></p>
@@ -304,7 +364,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
               <div class="meter-row">
                 <div>
                   <h3>Job-description match</h3>
-                  <p class="sub">Keyword overlap score — not an ATS ranking.</p>
+                  <p class="sub">Illustrative example — keyword overlap, not an ATS ranking. Try the real matcher below.</p>
                 </div>
                 <span class="meter-score" id="meterScore">0%</span>
               </div>
@@ -317,7 +377,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
               </div>
             </div>
             <div class="suggest">
-              <span class="tag">Wording suggestion · pending</span>
+              <span class="tag">Example wording suggestion · pending</span>
               <p>&ldquo;Improved the company website&rsquo;s performance and resolved production bugs, keeping key pages fast and reliable.&rdquo;</p>
               <button class="accept" id="acceptBtn" type="button">Accept suggestion</button>
               <p class="hint" id="acceptHint">Nothing changes until you accept. Rejected wording never appears on your resume.</p>
@@ -330,6 +390,96 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
 </div>
 
 <main>
+
+  <section id="try" class="wrap">
+    <p class="eyebrow reveal">Working browser demo</p>
+    <h2 class="reveal">Build your resume right here — it actually works</h2>
+    <p class="section-lede reveal">Type on the left and watch the preview update. Switch layouts, paste a job description to check keyword overlap, then print or save as PDF. Everything runs in your browser: no account, no server, no AI service is called, and your entries are saved only in this browser.</p>
+
+    <div class="demo-shell reveal">
+      <div class="demo-bar">
+        <strong>ResumeForge browser demo</strong>
+        <span>Sample data is prefilled — replace it with your own. Saved automatically in this browser (local storage).</span>
+      </div>
+      <div class="demo-grid">
+        <form class="demo-form" id="demoForm" autocomplete="off">
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="f-title">Job title</label>
+            <input id="f-title" name="title" type="text" placeholder="e.g. Frontend Developer">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" placeholder="you@email.com">
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" placeholder="+91 ...">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-summary">Professional summary</label>
+            <textarea id="f-summary" name="summary" rows="3" placeholder="Two or three lines about your experience and strengths."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-experience">Experience <span class="hintline">— one achievement per line</span></label>
+            <textarea id="f-experience" name="experience" rows="5" placeholder="Built ...&#10;Improved ...&#10;Led ..."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-education">Education <span class="hintline">— one entry per line</span></label>
+            <textarea id="f-education" name="education" rows="2" placeholder="B.E. Computer Engineering — Your Institute"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-skills">Skills <span class="hintline">— separated by commas</span></label>
+            <input id="f-skills" name="skills" type="text" placeholder="JavaScript, PHP, MySQL, Git">
+          </div>
+          <div class="field">
+            <label for="f-jd">Job description <span class="hintline">— paste to check keyword overlap</span></label>
+            <textarea id="f-jd" name="jd" rows="5" placeholder="Paste the job description here. We extract its keywords and check how many appear in your resume."></textarea>
+          </div>
+          <div class="demo-actions">
+            <button class="demo-btn primary" type="button" id="printBtn">Print / Save PDF</button>
+            <button class="demo-btn ghost" type="button" id="resetBtn">Reset to sample</button>
+          </div>
+          <p class="save-status" id="saveStatus" role="status">Your entries save automatically in this browser.</p>
+        </form>
+
+        <div class="demo-preview">
+          <div>
+            <div class="tabs" role="tablist" aria-label="Demo resume layout">
+              <button class="tab demo-tab" role="tab" aria-selected="true" data-layout="one" type="button">One column</button>
+              <button class="tab demo-tab" role="tab" aria-selected="false" data-layout="classic" type="button">Classic</button>
+              <button class="tab demo-tab" role="tab" aria-selected="false" data-layout="modern" type="button">Modern</button>
+            </div>
+            <article class="sheet" id="demoSheet" data-layout="one" aria-label="Live resume preview"></article>
+          </div>
+
+          <div class="match-box" aria-label="Keyword overlap result">
+            <div class="meter-row">
+              <div>
+                <h3>Keyword overlap with the job description</h3>
+                <p class="sub">Share of the job description&rsquo;s keywords that appear in your resume. This is a simple keyword-overlap check in your browser — explicitly <strong>not an ATS ranking</strong> and not a hiring prediction.</p>
+              </div>
+              <span class="meter-score" id="demoScore">—</span>
+            </div>
+            <div class="meter" role="progressbar" aria-label="Keyword overlap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="demoMeter">
+              <div class="meter-fill" id="demoMeterFill"></div>
+            </div>
+            <p class="kw-label">Matched keywords</p>
+            <div class="kw" id="kwMatched"></div>
+            <p class="kw-label">Missing keywords</p>
+            <div class="kw" id="kwMissing"></div>
+            <p class="kw-empty" id="kwNote">Add keywords you genuinely have experience with — do not stuff in skills you cannot back up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="features" class="wrap">
     <p class="eyebrow reveal">Features</p>
     <h2 class="reveal">Everything a serious resume needs, nothing it doesn&rsquo;t</h2>
@@ -450,7 +600,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     <div class="faq">
       <details class="reveal">
         <summary>Is this page the live application?</summary>
-        <p>No. This is a static demo that previews ResumeForge. The full application is PHP 8 + MySQL and needs its own hosting — it does not run on GitHub Pages. The complete source, installer and documentation are on <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">GitHub</a>.</p>
+        <p>Not the full application. The demo above is a real working browser demo — it builds your resume, checks keyword overlap and prints to PDF entirely in your browser, and saves your entries only in this browser&rsquo;s local storage. Nothing is sent to a server and no AI service is called. The full application is PHP 8 + MySQL and needs its own hosting — it does not run on GitHub Pages. The complete source, installer and documentation are on <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">GitHub</a>.</p>
       </details>
       <details class="reveal">
         <summary>How &ldquo;AI&rdquo; are the wording suggestions?</summary>
@@ -490,7 +640,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
           <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span>
           ResumeForge
         </a>
-        <p>AI Resume &amp; CV Builder — self-hosted PHP 8 + MySQL, no framework. This page is a static demo; the application runs on your own hosting.</p>
+        <p>AI Resume &amp; CV Builder — self-hosted PHP 8 + MySQL, no framework. This page includes a working browser demo; the full application runs on your own hosting.</p>
       </div>
       <nav aria-label="Footer">
         <a href="#features">Features</a>
@@ -568,6 +718,186 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     });
   }, {threshold: 0.4});
   meterIO.observe(document.getElementById("meterBar"));
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var STORAGE_KEY = "resumeforge-browser-demo-v1";
+  var SAMPLE = {
+    name: "Aarav Mehta",
+    title: "Frontend Developer",
+    email: "aarav.example@email.com",
+    phone: "+91 98220 00000",
+    summary: "Frontend developer with 4 years of experience building fast, responsive web interfaces with JavaScript, HTML and CSS. Focused on clean components, performance and accessible design.",
+    experience: "Built reusable JavaScript UI components used across three product pages, cutting duplicate code.\nImproved page load performance and resolved production bugs, keeping key pages fast and reliable.\nPartnered with designers to ship a mobile-first, responsive checkout flow.\nUsed Git and code reviews to deliver features on a weekly release cycle.",
+    education: "B.E. Computer Engineering — Example Institute of Technology, Pune",
+    skills: "JavaScript, HTML, CSS, Responsive Design, PHP, MySQL, Git",
+    jd: "We are hiring a frontend developer with strong JavaScript, HTML and CSS skills. You will build responsive design layouts, reusable components and accessible interfaces. Experience with TypeScript, unit testing, REST APIs and Git is required. Performance optimization and cross-browser testing experience is a plus.",
+    layout: "one"
+  };
+  var FIELDS = ["name","title","email","phone","summary","experience","education","skills","jd"];
+  var STOP = {};
+  ("the and for with you your our are will have has had this that from they them then than into over under per all any can who whom what when where which while about above after again against because before below between both each few more most other some such only own same too very just should now also work working team role job years year experience required requirements skills skill ability able strong good great plus using use used day days including include includes within across ensure help build building develop development candidate hiring looking seeking position opportunity company business new well high level related field degree equivalent preferred knowledge understanding environment support provide").split(" ").forEach(function(w){ STOP[w]=true; });
+
+  function tokenize(text){
+    var m = String(text||"").toLowerCase().match(/[a-z][a-z0-9+#.\-]*/g) || [];
+    return m.map(function(t){ return t.replace(/[.\-]+$/,""); }).filter(Boolean);
+  }
+  function extractKeywords(jd){
+    var freq = {}, order = [];
+    tokenize(jd).forEach(function(t){
+      if (t.length < 3 || STOP[t]) return;
+      if (!freq[t]) { freq[t]=0; order.push(t); }
+      freq[t]++;
+    });
+    order.sort(function(a,b){ return freq[b]-freq[a] || order.indexOf(a)-order.indexOf(b); });
+    return order;
+  }
+  function keywordMatch(resumeText, jd){
+    var keywords = extractKeywords(jd);
+    var resumeTokens = {};
+    tokenize(resumeText).forEach(function(t){ resumeTokens[t]=true; });
+    var matched = [], missing = [];
+    keywords.forEach(function(k){ (resumeTokens[k] ? matched : missing).push(k); });
+    var score = keywords.length ? Math.round(matched.length / keywords.length * 100) : null;
+    return { keywords: keywords, matched: matched, missing: missing, score: score };
+  }
+  /* Exposed for headless testing */
+  window.ResumeForgeDemo = { extractKeywords: extractKeywords, keywordMatch: keywordMatch, SAMPLE: SAMPLE };
+
+  var form = document.getElementById("demoForm");
+  if (!form) return;
+  var inputs = {};
+  FIELDS.forEach(function(f){ inputs[f] = document.getElementById("f-"+f); });
+  var sheet = document.getElementById("demoSheet");
+  var scoreEl = document.getElementById("demoScore");
+  var meter = document.getElementById("demoMeter");
+  var fill = document.getElementById("demoMeterFill");
+  var matchedEl = document.getElementById("kwMatched");
+  var missingEl = document.getElementById("kwMissing");
+  var noteEl = document.getElementById("kwNote");
+  var statusEl = document.getElementById("saveStatus");
+  var layout = "one";
+
+  function load(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var data = JSON.parse(raw);
+        var out = {};
+        FIELDS.forEach(function(f){ out[f] = typeof data[f] === "string" ? data[f] : SAMPLE[f]; });
+        out.layout = ["one","classic","modern"].indexOf(data.layout) >= 0 ? data.layout : "one";
+        return out;
+      }
+    } catch(e) {}
+    return Object.assign({}, SAMPLE);
+  }
+  function save(){
+    try {
+      var data = { layout: layout };
+      FIELDS.forEach(function(f){ data[f] = inputs[f].value; });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      statusEl.innerHTML = "<strong>Saved</strong> in this browser just now. It will be here when you come back.";
+    } catch(e) {
+      statusEl.textContent = "Saving is unavailable in this browser session, but the demo still works.";
+    }
+  }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function lines(text){
+    return String(text||"").split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  function render(){
+    var v = {};
+    FIELDS.forEach(function(f){ v[f] = inputs[f].value.trim(); });
+    sheet.setAttribute("data-layout", layout);
+    sheet.textContent = "";
+    sheet.appendChild(el("p","r-name", v.name || "Your Name"));
+    if (v.title) sheet.appendChild(el("p","r-role", v.title));
+    var contact = [v.email, v.phone].filter(Boolean).join("  ·  ");
+    if (contact) sheet.appendChild(el("p","r-contact", contact));
+    if (v.summary) {
+      sheet.appendChild(el("h4",null,"Summary"));
+      sheet.appendChild(el("p","r-summary", v.summary));
+    }
+    var exp = lines(v.experience);
+    if (exp.length) {
+      sheet.appendChild(el("h4",null,"Experience"));
+      var ul = el("ul");
+      exp.forEach(function(line){ ul.appendChild(el("li",null,line)); });
+      sheet.appendChild(ul);
+    }
+    var skills = v.skills.split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+    if (skills.length) {
+      sheet.appendChild(el("h4",null,"Skills"));
+      var chips = el("div","chips");
+      skills.forEach(function(sk){ chips.appendChild(el("span","chip",sk)); });
+      sheet.appendChild(chips);
+    }
+    var edu = lines(v.education);
+    if (edu.length) {
+      sheet.appendChild(el("h4",null,"Education"));
+      var ul2 = el("ul");
+      edu.forEach(function(line){ ul2.appendChild(el("li",null,line)); });
+      sheet.appendChild(ul2);
+    }
+    /* Keyword overlap */
+    var resumeText = [v.name,v.title,v.summary,v.experience,v.education,v.skills].join("\n");
+    var result = keywordMatch(resumeText, v.jd);
+    matchedEl.textContent = ""; missingEl.textContent = "";
+    if (result.score === null) {
+      scoreEl.textContent = "—";
+      fill.style.width = "0%";
+      meter.setAttribute("aria-valuenow","0");
+      noteEl.textContent = "Paste a job description on the left to see keyword overlap here.";
+      return;
+    }
+    scoreEl.textContent = result.score + "%";
+    fill.style.width = result.score + "%";
+    meter.setAttribute("aria-valuenow", String(result.score));
+    result.matched.slice(0,30).forEach(function(k){ matchedEl.appendChild(el("span","hit",k)); });
+    result.missing.slice(0,30).forEach(function(k){ missingEl.appendChild(el("span","miss",k)); });
+    if (!result.matched.length) matchedEl.appendChild(el("span","miss","none yet"));
+    if (!result.missing.length) missingEl.appendChild(el("span","hit","none — every keyword is present"));
+    noteEl.textContent = result.matched.length + " of " + result.keywords.length + " job-description keywords appear in your resume. Add missing ones only where you genuinely have that experience.";
+  }
+
+  var initial = load();
+  FIELDS.forEach(function(f){ inputs[f].value = initial[f]; });
+  layout = initial.layout || "one";
+  var tabs = document.querySelectorAll(".demo-tab");
+  function syncTabs(){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-layout") === layout ? "true" : "false"); });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      layout = tab.getAttribute("data-layout");
+      syncTabs(); render(); save();
+    });
+  });
+  syncTabs();
+  render();
+
+  var saveTimer = null;
+  FIELDS.forEach(function(f){
+    inputs[f].addEventListener("input", function(){
+      render();
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(save, 350);
+    });
+  });
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    FIELDS.forEach(function(f){ inputs[f].value = SAMPLE[f]; });
+    layout = "one"; syncTabs(); render(); save();
+    statusEl.innerHTML = "<strong>Sample restored</strong> and saved in this browser.";
+  });
 })();
 </script>
 </body>
