@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResumeForge — AI Resume &amp; CV Builder (Demo)</title>
+<meta name="description" content="Static demo of ResumeForge, a self-hosted PHP and MySQL AI resume and CV builder with wizard, layouts, job matching, share links and plan quotas.">
+<style>
+:root{--blue:#1d4ed8;--ink:#0f172a;--muted:#475569;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.banner{background:#fef3c7;border-bottom:1px solid #f59e0b;color:#92400e;padding:12px 0;font-size:15px}
+header{padding:64px 0 40px;text-align:center}
+h1{font-size:42px;margin:0 0 12px}h2{font-size:28px;margin:48px 0 16px;text-align:center}
+.tag{color:var(--muted);font-size:19px;max-width:720px;margin:0 auto}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:12px 26px;border-radius:10px;font-weight:600;margin:24px 6px 0}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+.price{font-size:34px;font-weight:800}.price span{font-size:15px;color:var(--muted);font-weight:400}
+.featured{border:2px solid var(--blue)}
+ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.steps{counter-reset:s}.steps .card h3::before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
+footer{margin:64px 0 0;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:14px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="banner"><div class="wrap"><strong>Static demo only.</strong> This page previews ResumeForge. The full PHP + MySQL application needs its own hosting and does not run on GitHub Pages — get the source from <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">GitHub</a>.</div></div>
+
+<header class="wrap">
+<h1>ResumeForge — AI Resume &amp; CV Builder</h1>
+<p class="tag">Build an ATS-friendly resume in minutes: a guided wizard, wording suggestions you approve, job-description matching, three layouts, and print-ready PDF output.</p>
+<a class="btn" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">View source on GitHub</a>
+<a class="btn ghost" href="#pricing">See pricing</a>
+</header>
+
+<main class="wrap">
+<h2>How it works</h2>
+<div class="grid steps">
+<div class="card"><h3>Start with the wizard</h3><p>Answer step by step, or begin as a guest — your draft converts to an account when you register.</p></div>
+<div class="card"><h3>Improve your wording</h3><p>Local suggestions for bullets, summary and skills stay pending until you explicitly accept them. Rejected wording never appears.</p></div>
+<div class="card"><h3>Match the job</h3><p>Paste a job description to see matched and missing keywords with a local overlap score — clearly labeled, not an ATS ranking.</p></div>
+<div class="card"><h3>Print and share</h3><p>Pick a layout, print to PDF from the browser, or send a private share link with expiry and revocation.</p></div>
+</div>
+
+<h2>Features</h2>
+<div class="grid">
+<div class="card"><h3>Resume editors</h3><p>Basics, work history, education, skills and custom sections with validation and ownership checks.</p></div>
+<div class="card"><h3>Three layouts</h3><p>One-column ATS layout on Free; classic and modern layouts unlock on Pro.</p></div>
+<div class="card"><h3>Version history</h3><p>JSON snapshots with safe restore — restoring always keeps an automatic safety snapshot first.</p></div>
+<div class="card"><h3>Cover letters</h3><p>Pro generator that builds a cover letter from your real resume facts and an optional job target.</p></div>
+<div class="card"><h3>Private share links</h3><p>Random tokens stored hashed, with expiry, view counts and one-click revocation.</p></div>
+<div class="card"><h3>Admin area</h3><p>Dashboard, user roles and status, audit log, settings, and metadata-only resume overview.</p></div>
+</div>
+
+<h2 id="pricing">Pricing</h2>
+<div class="grid">
+<div class="card"><h3>Free</h3><div class="price">₹0<span>/month</span></div>
+<ul><li>Up to 3 resumes</li><li>15 suggestions per month</li><li>ATS one-column template</li><li>Browser print / PDF</li><li>1 active share link</li></ul></div>
+<div class="card featured"><h3>Pro</h3><div class="price">₹999<span>/month</span></div>
+<ul><li>Unlimited resumes</li><li>500 suggestions per month</li><li>All premium layouts</li><li>Cover letter generator</li><li>10 active share links</li></ul></div>
+</div>
+
+<h2>Honest limits</h2>
+<div class="card">
+<ul>
+<li>Default suggestions come from a local template engine. An optional OpenAI-compatible provider can be connected with your own key; without it, no fake AI output is produced.</li>
+<li>No payment gateway is configured — checkout shows a clear "not configured" state and never charges or fakes success.</li>
+<li>PDF output uses browser print-to-PDF; no headless rendering service is bundled.</li>
+<li>Email defaults to a local log file until you configure SMTP.</li>
+<li>Legal pages are placeholders for owner review, not legal advice.</li>
+</ul>
+</div>
+</main>
+
+<footer><div class="wrap">ResumeForge — self-hosted PHP 8 + MySQL, no framework. Source: <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">github.com/shubhamgautambagde/ai-resume-and-cv-builder</a></div></footer>
+</body>
+</html>

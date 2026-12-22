@@ -1,0 +1,38 @@
+# Public document root for Apache/shared hosting (cPanel).
+# All requests are routed through index.php; real static assets are served directly.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Serve existing files/directories (assets) as-is.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes to the front controller.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Security headers (also sent by PHP; belt and braces on Apache).
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Block direct access to dotfiles.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# No directory listing.
+Options -Indexes
+
+# Disable script execution in the assets/images directory if it ever receives uploads.
+<IfModule mod_php.c>
+    <Directory "%{DOCUMENT_ROOT}/assets/images">
+        php_flag engine off
+    </Directory>
+</IfModule>

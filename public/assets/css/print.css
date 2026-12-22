@@ -1,0 +1,13 @@
+/* Print / Save-as-PDF: browser-native printing (no server-side PDF dependency). */
+@media print {
+  .no-print, .site-header, .site-footer, .app-sidebar, .admin-sidebar,
+  .app-topbar, .tabs, .actions, .flash-list, .pagination { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .app-main, .admin-main, .sheet { padding: 0; margin: 0; border: none; box-shadow: none; max-width: 100%; }
+  .sheet { padding: 0.5cm 0; }
+  .container, .container-narrow { width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .res-item { break-inside: avoid; }
+  .res-section h3 { break-after: avoid; }
+}
+@page { margin: 1.6cm 1.5cm; }

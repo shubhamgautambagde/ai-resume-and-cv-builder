@@ -1,0 +1,13 @@
+All PHP files passed php -l.
+
+[PASS] test_01_schema.php
+[PASS] test_02_validation_auth.php
+[PASS] test_03_resume_crud_export.php
+[PASS] test_04_isolation_idor.php
+[PASS] test_05_suggestions.php
+[PASS] test_06_matcher.php
+[PASS] test_07_versions_share.php
+[PASS] test_08_quota_plans.php
+
+----------------------------------------
+Passed: 8 · Failed: 0 · Total: 8

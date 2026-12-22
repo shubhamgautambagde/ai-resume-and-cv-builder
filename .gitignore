@@ -1,0 +1,20 @@
+# Generated local configuration (contains DB password; never commit)
+config/config.php
+
+# Runtime storage
+storage/logs/*
+!storage/logs/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+storage/private/install.lock
+storage/private/uploads/*
+!storage/private/uploads/.gitkeep
+storage/private/*.log
+
+# Local test artifacts and editor/OS noise
+tests/*.out
+tests/*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
