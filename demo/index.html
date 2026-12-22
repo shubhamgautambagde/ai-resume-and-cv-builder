@@ -3,78 +3,572 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ResumeForge — AI Resume &amp; CV Builder (Demo)</title>
-<meta name="description" content="Static demo of ResumeForge, a self-hosted PHP and MySQL AI resume and CV builder with wizard, layouts, job matching, share links and plan quotas.">
+<title>ResumeForge — AI Resume &amp; CV Builder (Static Demo)</title>
+<meta name="description" content="Static demo of ResumeForge, a self-hosted PHP and MySQL resume and CV builder with a guided wizard, wording suggestions you approve, job-description keyword matching, three layouts, version snapshots and private share links.">
 <style>
-:root{--blue:#1d4ed8;--ink:#0f172a;--muted:#475569;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.banner{background:#fef3c7;border-bottom:1px solid #f59e0b;color:#92400e;padding:12px 0;font-size:15px}
-header{padding:64px 0 40px;text-align:center}
-h1{font-size:42px;margin:0 0 12px}h2{font-size:28px;margin:48px 0 16px;text-align:center}
-.tag{color:var(--muted);font-size:19px;max-width:720px;margin:0 auto}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:12px 26px;border-radius:10px;font-weight:600;margin:24px 6px 0}
-.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
-.price{font-size:34px;font-weight:800}.price span{font-size:15px;color:var(--muted);font-weight:400}
-.featured{border:2px solid var(--blue)}
-ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
-.steps{counter-reset:s}.steps .card h3::before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
-footer{margin:64px 0 0;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:14px}
-a{color:var(--blue)}
+:root{
+  --royal:#1d4ed8;--indigo:#4338ca;--sky:#38bdf8;--sky-soft:#e0f2fe;
+  --ink:#0b1226;--muted:#475569;--bg:#f6f8ff;--card:#ffffff;--line:#dbe4f5;
+  --dark:#070d24;--dark-2:#0d1738;--on-dark:#eef2ff;--on-dark-muted:#b9c4e8;
+  --good:#047857;--radius:18px;
+  --shadow:0 24px 60px -24px rgba(29,78,216,.35);
+  --shadow-sm:0 10px 30px -14px rgba(15,23,42,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:var(--royal)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+::selection{background:#bfdbfe}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,13,36,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(148,184,255,.22)}
+.nav-inner{display:flex;align-items:center;gap:18px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;margin-right:auto}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--royal),var(--indigo) 55%,var(--sky));box-shadow:0 8px 20px -8px rgba(56,189,248,.8)}
+.brand-mark svg{width:19px;height:19px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--on-dark-muted);text-decoration:none;font-size:15px;font-weight:550}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:linear-gradient(135deg,var(--royal),var(--indigo));color:#fff!important;padding:9px 18px;border-radius:999px;font-weight:700;box-shadow:0 10px 24px -10px rgba(56,189,248,.9)}
+.nav-cta:hover{filter:brightness(1.12)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(800px 520px at 0% 110%,rgba(67,56,202,.55),transparent 60%),linear-gradient(160deg,var(--dark) 0%,var(--dark-2) 55%,#12215c 100%);color:var(--on-dark)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(148,184,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,255,.07) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 30%,transparent 75%)}
+.hero-inner{position:relative;padding:74px 0 88px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);color:#bae6fd;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:650;letter-spacing:.01em}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.03em;margin:26px auto 20px;max-width:860px;font-weight:850}
+.grad{background:linear-gradient(92deg,#7dd3fc,#38bdf8 30%,#a5b4fc 55%,#818cf8 75%,#7dd3fc);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--on-dark-muted);max-width:760px;margin:0 auto}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:720;font-size:16px;padding:14px 28px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:linear-gradient(135deg,var(--royal),var(--indigo));color:#fff;box-shadow:0 16px 34px -12px rgba(56,189,248,.75)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(148,184,255,.5)}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+.hero-note{margin-top:20px;font-size:14px;color:#93a5d8}
+.hero-note strong{color:#c7d2fe}
+
+/* ---------- Mockup ---------- */
+.stage{position:relative;max-width:1020px;margin:58px auto 0;text-align:left}
+.stage-glow{position:absolute;inset:-40px -20px;background:radial-gradient(60% 60% at 50% 40%,rgba(56,189,248,.35),transparent 70%);filter:blur(10px);pointer-events:none}
+.app{position:relative;background:rgba(255,255,255,.97);color:var(--ink);border-radius:22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);overflow:hidden;border:1px solid rgba(148,184,255,.5)}
+.app-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;background:#eef2ff;border-bottom:1px solid var(--line)}
+.app-bar .tdot{width:11px;height:11px;border-radius:50%}
+.app-bar .url{margin-left:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:13px;padding:4px 14px;border-radius:999px}
+.app-body{display:grid;grid-template-columns:1.55fr 1fr;gap:0}
+.sheet-wrap{padding:24px 24px 28px;background:linear-gradient(180deg,#f8faff,#eef2ff)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-size:13.5px;font-weight:680;padding:8px 15px;border-radius:999px;cursor:pointer;transition:all .2s ease}
+.tab:hover{border-color:#93c5fd;color:var(--royal)}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--royal),var(--indigo));border-color:transparent;color:#fff;box-shadow:0 10px 22px -10px rgba(29,78,216,.8)}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 34px;box-shadow:var(--shadow-sm);transition:all .35s ease}
+.sheet .r-name{font-size:27px;font-weight:850;letter-spacing:-.02em;margin:0}
+.sheet .r-role{color:var(--royal);font-weight:720;margin:2px 0 4px;font-size:15px}
+.sheet .r-contact{color:var(--muted);font-size:13px;margin:0}
+.sheet h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo);margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--sky-soft)}
+.sheet ul{margin:0;padding-left:18px;color:#334155;font-size:14.5px}
+.sheet li{margin:5px 0}
+.sheet li::marker{color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.chip{background:var(--sky-soft);color:#075985;font-size:12.5px;font-weight:660;padding:4px 11px;border-radius:999px}
+.sheet[data-layout="classic"]{font-family:Georgia,"Times New Roman",serif;text-align:center}
+.sheet[data-layout="classic"] ul,.sheet[data-layout="classic"] .chips{text-align:left;justify-content:flex-start}
+.sheet[data-layout="classic"] h4{color:#1e293b;border-bottom:1px solid #cbd5e1}
+.sheet[data-layout="classic"] .r-role{color:#475569}
+.sheet[data-layout="classic"] .chip{background:#f1f5f9;color:#334155;border-radius:4px}
+.sheet[data-layout="modern"]{border-top:6px solid var(--royal);background:linear-gradient(180deg,#eff6ff 0,#fff 130px)}
+.sheet[data-layout="modern"] .r-name{color:var(--indigo)}
+.sheet[data-layout="modern"] .chip{background:linear-gradient(135deg,var(--royal),var(--indigo));color:#fff}
+.panel{padding:24px;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.panel h3{margin:0;font-size:15px;letter-spacing:-.01em}
+.panel .sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meter-row{display:flex;align-items:baseline;justify-content:space-between}
+.meter-score{font-size:30px;font-weight:850;color:var(--royal);letter-spacing:-.02em}
+.meter{height:11px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.meter-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--royal),var(--indigo));transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kw span{font-size:12px;font-weight:650;padding:3px 10px;border-radius:999px}
+.kw .hit{background:#dcfce7;color:#166534}
+.kw .miss{background:#fef3c7;color:#92400e}
+.suggest{border:1.5px dashed #93c5fd;background:#f0f7ff;border-radius:14px;padding:16px}
+.suggest .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--royal)}
+.suggest p{margin:8px 0 14px;font-size:14px;color:#1e3a5f}
+.accept{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:730;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--royal),var(--indigo));padding:10px 18px;border-radius:999px;transition:all .2s ease}
+.accept:hover{filter:brightness(1.12)}
+.accept[disabled]{background:#dcfce7;color:#166534;cursor:default;filter:none}
+.suggest .hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.badge{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);border:1px solid var(--line);animation:float 6s ease-in-out infinite;z-index:2}
+.badge svg{width:18px;height:18px;color:var(--royal);flex:none}
+.badge small{display:block;font-weight:550;color:var(--muted);font-size:12px}
+.badge-share{top:64px;left:-34px}
+.badge-version{bottom:120px;right:-30px;animation-delay:-2s}
+.badge-pdf{bottom:-22px;left:44px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- Sections ---------- */
+section{padding:88px 0 8px}
+.eyebrow{text-align:center;font-size:12.5px;font-weight:820;letter-spacing:.16em;text-transform:uppercase;color:var(--royal);margin:0 0 12px}
+h2{font-size:clamp(30px,4.4vw,42px);letter-spacing:-.028em;line-height:1.15;text-align:center;margin:0 auto 16px;max-width:760px;font-weight:850}
+.section-lede{text-align:center;color:var(--muted);font-size:17.5px;max-width:700px;margin:0 auto 48px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#93c5fd}
+.icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky-soft),#e0e7ff);color:var(--royal);margin-bottom:18px}
+.icon svg{width:25px;height:25px}
+.card h3{margin:0 0 9px;font-size:18.5px;letter-spacing:-.015em}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.band{margin-top:22px;background:linear-gradient(120deg,var(--dark-2),#1e2a6b 60%,var(--indigo));color:var(--on-dark);border-radius:22px;padding:34px 38px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;box-shadow:var(--shadow)}
+.band h3{margin:0 0 7px;font-size:17px;color:#fff}
+.band p{margin:0;color:var(--on-dark-muted);font-size:14.5px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px 26px;transition:transform .25s ease,box-shadow .25s ease}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--indigo));color:#fff;font-weight:820;font-size:18px;margin-bottom:16px;box-shadow:0 12px 24px -10px rgba(29,78,216,.8)}
+.step h3{margin:0 0 8px;font-size:17.5px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:880px;margin:0 auto;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px 36px;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.plan.pro{position:relative;background:linear-gradient(165deg,var(--dark-2),#1b2a6e 65%,var(--indigo));color:var(--on-dark);border:0;box-shadow:0 34px 70px -28px rgba(67,56,202,.75)}
+.plan .plan-name{font-size:14px;font-weight:820;letter-spacing:.14em;text-transform:uppercase;color:var(--royal);margin:0}
+.plan.pro .plan-name{color:#7dd3fc}
+.plan .price{font-size:52px;font-weight:880;letter-spacing:-.035em;margin:14px 0 2px;line-height:1}
+.plan .price span{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan.pro .price span{color:var(--on-dark-muted)}
+.plan .plan-sub{color:var(--muted);margin:8px 0 24px;font-size:15px}
+.plan.pro .plan-sub{color:var(--on-dark-muted)}
+.plan ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px;font-size:15.5px}
+.plan li{display:flex;gap:11px;align-items:flex-start}
+.plan li svg{width:19px;height:19px;flex:none;margin-top:3px;color:var(--good)}
+.plan.pro li svg{color:#7dd3fc}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan .btn-outline{border:1.5px solid var(--royal);color:var(--royal);background:#fff}
+.plan .btn-outline:hover{background:#eff6ff;transform:translateY(-2px)}
+.plan .btn-light{background:#fff;color:var(--indigo)}
+.plan .btn-light:hover{transform:translateY(-2px)}
+.pro-tag{position:absolute;top:-15px;right:28px;background:linear-gradient(135deg,var(--sky),var(--royal));color:#fff;font-size:12.5px;font-weight:820;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:999px;box-shadow:0 12px 26px -10px rgba(56,189,248,.9)}
+.pricing-note{text-align:center;color:var(--muted);font-size:14.5px;margin:26px auto 0;max-width:640px}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 26px;transition:border-color .2s ease,box-shadow .2s ease}
+details:hover{border-color:#93c5fd}
+details[open]{box-shadow:var(--shadow-sm);border-color:#93c5fd}
+summary{cursor:pointer;font-weight:730;font-size:16.5px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:600;color:var(--royal);line-height:1;transition:transform .25s ease;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted);font-size:15.5px}
+
+/* CTA + footer */
+.cta{margin:88px 0 0;background:radial-gradient(700px 340px at 80% 0%,rgba(56,189,248,.4),transparent 60%),linear-gradient(140deg,var(--dark),#16236b 70%,var(--indigo));border-radius:28px;color:#fff;text-align:center;padding:64px 30px;box-shadow:var(--shadow)}
+.cta h2{color:#fff;margin-bottom:14px}
+.cta p{color:var(--on-dark-muted);max-width:620px;margin:0 auto 30px;font-size:17px}
+footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding:52px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot .brand{margin:0 0 10px}
+.foot p{margin:0;font-size:14.5px;max-width:420px}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot nav a{color:var(--on-dark-muted);text-decoration:none;font-size:15px;font-weight:550}
+.foot nav a:hover{color:#fff}
+.foot-base{border-top:1px solid rgba(148,184,255,.2);margin-top:36px;padding-top:22px;font-size:13.5px;color:#8494c4}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+  .badge-share{left:8px}.badge-version{right:8px}
+}
+@media (max-width:760px){
+  .nav-links a:not(.nav-cta){display:none}
+  .app-body{grid-template-columns:1fr}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .pricing{grid-template-columns:1fr}
+  .badge{display:none}
+  .hero-inner{padding:54px 0 64px}
+  section{padding-top:64px}
+}
+@media (max-width:540px){
+  .grid,.steps{grid-template-columns:1fr}
+  .sheet{padding:24px 20px}
+  .sheet-wrap,.panel{padding:18px}
+  .btn{width:100%;justify-content:center}
+  .plan .btn{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  .meter-fill{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="banner"><div class="wrap"><strong>Static demo only.</strong> This page previews ResumeForge. The full PHP + MySQL application needs its own hosting and does not run on GitHub Pages — get the source from <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">GitHub</a>.</div></div>
 
-<header class="wrap">
-<h1>ResumeForge — AI Resume &amp; CV Builder</h1>
-<p class="tag">Build an ATS-friendly resume in minutes: a guided wizard, wording suggestions you approve, job-description matching, three layouts, and print-ready PDF output.</p>
-<a class="btn" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">View source on GitHub</a>
-<a class="btn ghost" href="#pricing">See pricing</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="ResumeForge home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span>
+      ResumeForge
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Honest limits</a>
+      <a class="nav-cta" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">Get the source</a>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap">
-<h2>How it works</h2>
-<div class="grid steps">
-<div class="card"><h3>Start with the wizard</h3><p>Answer step by step, or begin as a guest — your draft converts to an account when you register.</p></div>
-<div class="card"><h3>Improve your wording</h3><p>Local suggestions for bullets, summary and skills stay pending until you explicitly accept them. Rejected wording never appears.</p></div>
-<div class="card"><h3>Match the job</h3><p>Paste a job description to see matched and missing keywords with a local overlap score — clearly labeled, not an ATS ranking.</p></div>
-<div class="card"><h3>Print and share</h3><p>Pick a layout, print to PDF from the browser, or send a private share link with expiry and revocation.</p></div>
+<div class="hero" id="top">
+  <div class="wrap hero-inner">
+    <p class="pill"><span class="dot" aria-hidden="true"></span>Static demo only — the full PHP + MySQL app runs on your own hosting, not on GitHub Pages</p>
+    <h1>Forge a resume that reads as <span class="grad">strong as your work.</span></h1>
+    <p class="lede">ResumeForge is a self-hosted AI resume &amp; CV builder: a guided wizard, wording suggestions you explicitly approve, job-description keyword matching, three layouts, and print-ready PDF output — your facts, your final say.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        View source on GitHub
+      </a>
+      <a class="btn btn-ghost" href="#pricing">See pricing — Free ₹0, Pro ₹999/month</a>
+    </div>
+    <p class="hero-note">Core PHP 8 + MySQL, no framework. <strong>No fake AI output, no fake payment success.</strong></p>
+
+    <div class="stage" aria-label="Illustrative preview of the ResumeForge editor">
+      <div class="stage-glow" aria-hidden="true"></div>
+
+      <div class="badge badge-share" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <span>Private share link<small>Hashed token · expiry · revoke anytime</small></span>
+      </div>
+      <div class="badge badge-version" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
+        <span>Version history<small>Snapshot restore, safety copy first</small></span>
+      </div>
+      <div class="badge badge-pdf" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Print-ready PDF<small>Clean print layout via your browser</small></span>
+      </div>
+
+      <div class="app">
+        <div class="app-bar" aria-hidden="true">
+          <span class="tdot" style="background:#f87171"></span>
+          <span class="tdot" style="background:#fbbf24"></span>
+          <span class="tdot" style="background:#34d399"></span>
+          <span class="url">your-host.example/resume/preview</span>
+        </div>
+        <div class="app-body">
+          <div class="sheet-wrap">
+            <div class="tabs" role="tablist" aria-label="Resume layout">
+              <button class="tab" role="tab" aria-selected="true" data-layout="one">One column</button>
+              <button class="tab" role="tab" aria-selected="false" data-layout="classic">Classic</button>
+              <button class="tab" role="tab" aria-selected="false" data-layout="modern">Modern</button>
+            </div>
+            <article class="sheet" id="sheet" data-layout="one" aria-label="Sample resume preview">
+              <p class="r-name">Aarav Mehta</p>
+              <p class="r-role">Frontend Developer</p>
+              <p class="r-contact">Pune, India · aarav.example@email.com · portfolio.example</p>
+              <h4>Experience</h4>
+              <ul>
+                <li id="bullet-1">Worked on the company website and fixed bugs.</li>
+                <li>Built reusable UI components used across three product pages.</li>
+                <li>Partnered with designers to ship a mobile-first checkout flow.</li>
+              </ul>
+              <h4>Skills</h4>
+              <div class="chips">
+                <span class="chip">JavaScript</span><span class="chip">HTML &amp; CSS</span><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Git</span>
+              </div>
+              <h4>Education</h4>
+              <ul><li>B.E. Computer Engineering — Example Institute of Technology</li></ul>
+            </article>
+          </div>
+
+          <aside class="panel" aria-label="Job match and suggestion panel">
+            <div>
+              <div class="meter-row">
+                <div>
+                  <h3>Job-description match</h3>
+                  <p class="sub">Keyword overlap score — not an ATS ranking.</p>
+                </div>
+                <span class="meter-score" id="meterScore">0%</span>
+              </div>
+              <div class="meter" role="progressbar" aria-label="Keyword overlap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" id="meterBar">
+                <div class="meter-fill" id="meterFill"></div>
+              </div>
+              <div class="kw" aria-label="Matched and missing keywords">
+                <span class="hit">JavaScript</span><span class="hit">responsive design</span><span class="hit">Git</span>
+                <span class="miss">TypeScript</span><span class="miss">unit testing</span>
+              </div>
+            </div>
+            <div class="suggest">
+              <span class="tag">Wording suggestion · pending</span>
+              <p>&ldquo;Improved the company website&rsquo;s performance and resolved production bugs, keeping key pages fast and reliable.&rdquo;</p>
+              <button class="accept" id="acceptBtn" type="button">Accept suggestion</button>
+              <p class="hint" id="acceptHint">Nothing changes until you accept. Rejected wording never appears on your resume.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<h2>Features</h2>
-<div class="grid">
-<div class="card"><h3>Resume editors</h3><p>Basics, work history, education, skills and custom sections with validation and ownership checks.</p></div>
-<div class="card"><h3>Three layouts</h3><p>One-column ATS layout on Free; classic and modern layouts unlock on Pro.</p></div>
-<div class="card"><h3>Version history</h3><p>JSON snapshots with safe restore — restoring always keeps an automatic safety snapshot first.</p></div>
-<div class="card"><h3>Cover letters</h3><p>Pro generator that builds a cover letter from your real resume facts and an optional job target.</p></div>
-<div class="card"><h3>Private share links</h3><p>Random tokens stored hashed, with expiry, view counts and one-click revocation.</p></div>
-<div class="card"><h3>Admin area</h3><p>Dashboard, user roles and status, audit log, settings, and metadata-only resume overview.</p></div>
-</div>
+<main>
+  <section id="features" class="wrap">
+    <p class="eyebrow reveal">Features</p>
+    <h2 class="reveal">Everything a serious resume needs, nothing it doesn&rsquo;t</h2>
+    <p class="section-lede reveal">Built on your real facts. Suggestions stay pending until you approve them, and every score is labeled for exactly what it is.</p>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Guided wizard + guest draft</h3>
+        <p>Answer step by step to build your first resume. Start as a guest — your draft is kept in session and converts to your account when you register.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3>Structured fact editors</h3>
+        <p>Basics, work history, education, skills and custom sections — with validation and ownership checks on every edit, so your data stays yours.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></div>
+        <h3>Suggestions you approve</h3>
+        <p>Local wording suggestions for bullets, summary and skills, generated from your real inputs. Each one stays pending until you explicitly accept it.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3>Job-description keyword matching</h3>
+        <p>Paste a job description to see matched and missing keywords with a local overlap score — clearly labeled, never dressed up as an ATS ranking.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Three layouts, print-ready</h3>
+        <p>One-column ATS-friendly layout on Free; classic and modern layouts on Pro. A dedicated print view produces clean PDF output from your browser.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Private sharing &amp; version history</h3>
+        <p>Share links use random tokens stored hashed, with expiry, view counts and one-click revocation. JSON snapshots restore safely — a safety copy is always kept first.</p>
+      </article>
+    </div>
 
-<h2 id="pricing">Pricing</h2>
-<div class="grid">
-<div class="card"><h3>Free</h3><div class="price">₹0<span>/month</span></div>
-<ul><li>Up to 3 resumes</li><li>15 suggestions per month</li><li>ATS one-column template</li><li>Browser print / PDF</li><li>1 active share link</li></ul></div>
-<div class="card featured"><h3>Pro</h3><div class="price">₹999<span>/month</span></div>
-<ul><li>Unlimited resumes</li><li>500 suggestions per month</li><li>All premium layouts</li><li>Cover letter generator</li><li>10 active share links</li></ul></div>
-</div>
+    <div class="band reveal">
+      <div>
+        <h3>Pro cover letters</h3>
+        <p>A server-gated generator builds your cover letter from your real resume facts and an optional matched job target.</p>
+      </div>
+      <div>
+        <h3>Plan quotas, enforced server-side</h3>
+        <p>Resume, suggestion, layout, share-link and version limits are checked on pages, API and services — with usage history recorded.</p>
+      </div>
+      <div>
+        <h3>Admin area included</h3>
+        <p>Dashboard, user roles and status, audit log and settings. Admins see resume metadata only — never your resume content.</p>
+      </div>
+    </div>
+  </section>
 
-<h2>Honest limits</h2>
-<div class="card">
-<ul>
-<li>Default suggestions come from a local template engine. An optional OpenAI-compatible provider can be connected with your own key; without it, no fake AI output is produced.</li>
-<li>No payment gateway is configured — checkout shows a clear "not configured" state and never charges or fakes success.</li>
-<li>PDF output uses browser print-to-PDF; no headless rendering service is bundled.</li>
-<li>Email defaults to a local log file until you configure SMTP.</li>
-<li>Legal pages are placeholders for owner review, not legal advice.</li>
-</ul>
-</div>
+  <section id="how" class="wrap">
+    <p class="eyebrow reveal">How it works</p>
+    <h2 class="reveal">From blank page to print-ready in four steps</h2>
+    <p class="section-lede reveal">No account needed to start, and no wording ever lands on your resume without your approval.</p>
+    <div class="steps">
+      <article class="step reveal">
+        <h3>Start with the wizard</h3>
+        <p>Answer guided questions, or begin as a guest and convert your draft into an account when you register.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Improve your wording</h3>
+        <p>Review local suggestions for bullets, summary and skills. Accept what helps; rejected wording never appears.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Match the job</h3>
+        <p>Paste the job description and close the keyword gaps that genuinely apply to your experience.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Print and share</h3>
+        <p>Pick a layout, print to PDF from the browser, or send a private share link with expiry and revocation.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap">
+    <p class="eyebrow reveal">Pricing</p>
+    <h2 class="reveal">Simple plans, honest limits</h2>
+    <p class="section-lede reveal">Start free with everything you need for a strong one-column resume. Upgrade when you want every layout and cover letters.</p>
+    <div class="pricing">
+      <article class="plan reveal">
+        <p class="plan-name">Free</p>
+        <p class="price">₹0<span>/month</span></p>
+        <p class="plan-sub">For building your first polished resume.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Up to 3 resumes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>15 wording suggestions per month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ATS-friendly one-column layout</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Browser print / PDF</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 active share link · 10 retained versions</li>
+        </ul>
+        <a class="btn btn-outline" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">Start free — get the source</a>
+      </article>
+      <article class="plan pro reveal">
+        <span class="pro-tag">Most capable</span>
+        <p class="plan-name">Pro</p>
+        <p class="price">₹999<span>/month</span></p>
+        <p class="plan-sub">For active job searches across multiple roles.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited resumes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>500 wording suggestions per month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>All layouts — one column, classic &amp; modern</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cover letter generator</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10 active share links · 1,000 retained versions</li>
+        </ul>
+        <a class="btn btn-light" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">Get Pro — view on GitHub</a>
+      </article>
+    </div>
+    <p class="pricing-note reveal">ResumeForge is self-hosted software. Plan limits are seeded defaults you can edit; no payment gateway is configured out of the box — checkout shows a clear &ldquo;not configured&rdquo; state and never fakes a charge.</p>
+  </section>
+
+  <section id="faq" class="wrap">
+    <p class="eyebrow reveal">FAQ</p>
+    <h2 class="reveal">Honest limits, stated plainly</h2>
+    <p class="section-lede reveal">What this demo is, what the suggestions really are, and what you need to run the full application.</p>
+    <div class="faq">
+      <details class="reveal">
+        <summary>Is this page the live application?</summary>
+        <p>No. This is a static demo that previews ResumeForge. The full application is PHP 8 + MySQL and needs its own hosting — it does not run on GitHub Pages. The complete source, installer and documentation are on <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">GitHub</a>.</p>
+      </details>
+      <details class="reveal">
+        <summary>How &ldquo;AI&rdquo; are the wording suggestions?</summary>
+        <p>By default, suggestions come from a local template engine working from your real inputs — no external service, and no fake AI output. You can optionally connect an OpenAI-compatible provider with your own API key. Either way, every suggestion stays pending until you explicitly accept it.</p>
+      </details>
+      <details class="reveal">
+        <summary>Does the match score predict ATS ranking?</summary>
+        <p>No. The score is a local keyword-overlap measure between your resume and a pasted job description, shown with the matched and missing keywords. It is labeled as overlap, not an ATS ranking or a hiring prediction.</p>
+      </details>
+      <details class="reveal">
+        <summary>How do payments and PDF export work?</summary>
+        <p>No payment gateway is configured by default, so checkout refuses with a clear &ldquo;not configured&rdquo; state instead of pretending to charge you. PDF output uses your browser&rsquo;s print-to-PDF with a dedicated print layout; no headless rendering service is bundled.</p>
+      </details>
+      <details class="reveal">
+        <summary>What about email and legal pages?</summary>
+        <p>Email defaults to a local log file until you configure SMTP, so nothing is silently lost or faked. The bundled privacy and terms pages are placeholders for owner review, not legal advice.</p>
+      </details>
+      <details class="reveal">
+        <summary>What do I need to run it?</summary>
+        <p>PHP 8.3+ recommended (verified on 8.1+), MySQL 8 or MariaDB 10.6+, and a web server with the <code>public/</code> folder as document root. There are no Composer or npm dependencies — core PHP, PDO prepared statements, semantic HTML, native CSS and vanilla JavaScript only.</p>
+      </details>
+    </div>
+
+    <div class="cta reveal">
+      <h2>Your experience deserves better wording.</h2>
+      <p>Self-host ResumeForge, start with the guest wizard, and keep full control of every line that carries your name.</p>
+      <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">View source on GitHub</a>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap">ResumeForge — self-hosted PHP 8 + MySQL, no framework. Source: <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">github.com/shubhamgautambagde/ai-resume-and-cv-builder</a></div></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span>
+          ResumeForge
+        </a>
+        <p>AI Resume &amp; CV Builder — self-hosted PHP 8 + MySQL, no framework. This page is a static demo; the application runs on your own hosting.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Honest limits</a>
+        <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">GitHub source</a>
+      </nav>
+    </div>
+    <p class="foot-base">Free ₹0/month · Pro ₹999/month · Source: <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder" style="color:#93c5fd">github.com/shubhamgautambagde/ai-resume-and-cv-builder</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Layout switcher */
+  var sheet = document.getElementById("sheet");
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      sheet.setAttribute("data-layout", tab.getAttribute("data-layout"));
+    });
+  });
+
+  /* Accept suggestion demo */
+  var acceptBtn = document.getElementById("acceptBtn");
+  var bullet = document.getElementById("bullet-1");
+  var hint = document.getElementById("acceptHint");
+  acceptBtn.addEventListener("click", function(){
+    bullet.textContent = "Improved the company website\u2019s performance and resolved production bugs, keeping key pages fast and reliable.";
+    acceptBtn.textContent = "Suggestion accepted";
+    acceptBtn.disabled = true;
+    hint.textContent = "Applied only after your click \u2014 exactly how ResumeForge handles every suggestion.";
+  });
+
+  /* Keyword meter */
+  var fill = document.getElementById("meterFill");
+  var score = document.getElementById("meterScore");
+  var target = 72;
+  function runMeter(){
+    fill.style.width = target + "%";
+    if (reduced) { score.textContent = target + "%"; return; }
+    var start = null;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1400, 1);
+      score.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + "%";
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* Fade-up reveals */
+  var items = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function(el){ el.classList.add("in"); });
+    runMeter();
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  items.forEach(function(el){ io.observe(el); });
+
+  var meterIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { runMeter(); meterIO.disconnect(); }
+    });
+  }, {threshold: 0.4});
+  meterIO.observe(document.getElementById("meterBar"));
+})();
+</script>
 </body>
 </html>
