@@ -234,7 +234,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
   main>section:not(#try){display:none!important}
   #try{padding:0!important}
   #try>*:not(.demo-shell){display:none!important}
-  .demo-bar,.demo-form,.demo-preview .tabs,.match-box{display:none!important}
+  .demo-bar,.demo-form,.demo-preview .tabs,.match-box,.tools,.toast{display:none!important}
   .demo-shell{border:0!important;box-shadow:none!important;border-radius:0!important}
   .demo-grid{display:block!important}
   .demo-preview{padding:0!important;background:#fff!important}
@@ -268,6 +268,61 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
   .btn{width:100%;justify-content:center}
   .plan .btn{width:auto}
 }
+
+/* ---------- Working tools / interactive cards ---------- */
+.nav-toggle{display:none;appearance:none;border:1px solid rgba(148,184,255,.5);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.card,.step{display:flex;flex-direction:column}
+.card .card-action,.step .card-action{margin-top:18px;align-self:flex-start;appearance:none;border:1.5px solid #93c5fd;background:#eff6ff;color:var(--royal);font:inherit;font-weight:730;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .2s ease}
+.card .card-action:hover,.step .card-action:hover{background:var(--royal);color:#fff}
+.band .card-action{margin-top:16px;appearance:none;border:1px solid rgba(148,184,255,.6);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:730;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.band .card-action:hover{background:rgba(255,255,255,.18)}
+button.badge{font:inherit;text-align:left;cursor:pointer}
+button.badge:hover{border-color:#93c5fd}
+.suggest-actions{display:flex;gap:9px;flex-wrap:wrap}
+.reject{appearance:none;border:1.5px solid #93c5fd;background:#fff;color:var(--royal);cursor:pointer;font:inherit;font-weight:730;font-size:14px;padding:9px 16px;border-radius:999px}
+.reject:hover{background:#eff6ff}
+.tools{border-top:1px solid var(--line);padding:26px 24px 30px;background:#fbfcff}
+.tools>h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.tools>.tools-sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px}
+.tool h4{margin:0;font-size:16px}
+.tool p{margin:0;color:var(--muted);font-size:14px}
+.tool .sim-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#92400e;background:#fef3c7;padding:3px 10px;border-radius:999px}
+.tool .live-tag{color:#166534;background:#dcfce7}
+.tool-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}
+.tool-btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:730;font-size:13.5px;padding:9px 15px;border-radius:999px;background:linear-gradient(135deg,var(--royal),var(--indigo));color:#fff}
+.tool-btn:hover{filter:brightness(1.12)}
+.tool-btn.ghost{background:#fff;color:var(--royal);border:1.5px solid #93c5fd}
+.tool-btn.danger{background:#fff;color:#b91c1c;border:1.5px solid #fca5a5}
+.tool output,.tool .tool-out{display:block;background:#f8faff;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:14px;color:#1e293b;white-space:pre-wrap;word-break:break-word;min-height:20px}
+.tool textarea{width:100%;font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;resize:vertical;line-height:1.55}
+.tool select{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;background:#fff}
+.version-list{display:grid;gap:8px}
+.version-item{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#f8faff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px}
+.version-item span{margin-right:auto;font-weight:650}
+.plan.selected{outline:3px solid var(--sky);outline-offset:3px}
+.plan .plan-source{display:block;text-align:center;margin-top:12px;font-size:14px;font-weight:650}
+.plan button.btn{border:0;cursor:pointer;font:inherit}
+.plan-summary{max-width:880px;margin:26px auto 0;background:#fff;border:1.5px solid #93c5fd;border-radius:18px;padding:24px 28px;box-shadow:var(--shadow-sm);display:none}
+.plan-summary.show{display:block}
+.plan-summary h3{margin:0 0 8px;font-size:19px}
+.plan-summary p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.plan-summary .demo-actions{margin-top:16px}
+button.kw-add{appearance:none;border:0;cursor:pointer;font:inherit}
+button.kw-add:hover{filter:brightness(.96);text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--dark-2);color:#fff;font-size:14.5px;font-weight:650;padding:13px 22px;border-radius:999px;box-shadow:0 20px 44px -14px rgba(0,0,0,.55);z-index:100;opacity:0;transition:all .35s ease;max-width:min(92vw,560px);text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.word-count{font-size:13px;color:var(--muted);margin:0}
+@media (max-width:900px){.tools-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(7,13,36,.97);padding:10px 22px 18px;border-bottom:1px solid rgba(148,184,255,.25)}
+  .nav-links.open{display:flex}
+  .nav-links a:not(.nav-cta){display:block;padding:11px 2px}
+  .nav-links .nav-cta{text-align:center;margin-top:10px}
+  .nav-inner{position:relative;flex-wrap:wrap}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -284,7 +339,8 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span>
       ResumeForge
     </a>
-    <nav class="nav-links" aria-label="Primary">
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="#try">Try the demo</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
@@ -313,18 +369,18 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     <div class="stage" aria-label="Illustrative preview of the ResumeForge editor">
       <div class="stage-glow" aria-hidden="true"></div>
 
-      <div class="badge badge-share" aria-hidden="true">
+      <button class="badge badge-share" type="button" data-goto-tool="shareTool" aria-label="Try the private share link tool">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
         <span>Private share link<small>Hashed token · expiry · revoke anytime</small></span>
-      </div>
-      <div class="badge badge-version" aria-hidden="true">
+      </button>
+      <button class="badge badge-version" type="button" data-goto-tool="versionTool" aria-label="Try version history snapshots">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
         <span>Version history<small>Snapshot restore, safety copy first</small></span>
-      </div>
-      <div class="badge badge-pdf" aria-hidden="true">
+      </button>
+      <button class="badge badge-pdf" type="button" data-action="print" aria-label="Print or save the demo resume as PDF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         <span>Print-ready PDF<small>Clean print layout via your browser</small></span>
-      </div>
+      </button>
 
       <div class="app">
         <div class="app-bar" aria-hidden="true">
@@ -373,14 +429,19 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
               </div>
               <div class="kw" aria-label="Matched and missing keywords">
                 <span class="hit">JavaScript</span><span class="hit">responsive design</span><span class="hit">Git</span>
-                <span class="miss">TypeScript</span><span class="miss">unit testing</span>
+                <button class="miss kw-add" type="button" data-hero-kw="TypeScript" title="Check this keyword in the working demo">TypeScript +</button><button class="miss kw-add" type="button" data-hero-kw="unit testing" title="Check this keyword in the working demo">unit testing +</button>
               </div>
             </div>
             <div class="suggest">
               <span class="tag">Example wording suggestion · pending</span>
               <p>&ldquo;Improved the company website&rsquo;s performance and resolved production bugs, keeping key pages fast and reliable.&rdquo;</p>
-              <button class="accept" id="acceptBtn" type="button">Accept suggestion</button>
-              <p class="hint" id="acceptHint">Nothing changes until you accept. Rejected wording never appears on your resume.</p>
+              <div class="suggest-actions">
+                <button class="accept" id="acceptBtn" type="button">Accept suggestion</button>
+                <button class="reject" id="rejectBtn" type="button">Reject</button>
+                <button class="reject" id="undoBtn" type="button" hidden>Undo</button>
+                <button class="reject" id="applyBuilderBtn" type="button" hidden>Apply in builder below</button>
+              </div>
+              <p class="hint" id="acceptHint">Nothing changes until you accept. Rejected wording never appears on your resume. This example works — try it, then use the real suggestion tool in the builder.</p>
             </div>
           </aside>
         </div>
@@ -422,6 +483,10 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
             </div>
           </div>
           <div class="field">
+            <label for="f-location">Location</label>
+            <input id="f-location" name="location" type="text" placeholder="e.g. Nagpur, India">
+          </div>
+          <div class="field">
             <label for="f-summary">Professional summary</label>
             <textarea id="f-summary" name="summary" rows="3" placeholder="Two or three lines about your experience and strengths."></textarea>
           </div>
@@ -443,9 +508,13 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
           </div>
           <div class="demo-actions">
             <button class="demo-btn primary" type="button" id="printBtn">Print / Save PDF</button>
+            <button class="demo-btn ghost" type="button" id="copyBtn">Copy resume text</button>
+            <button class="demo-btn ghost" type="button" id="downloadBtn">Download .txt</button>
+            <button class="demo-btn ghost" type="button" id="clearBtn">Clear all fields</button>
             <button class="demo-btn ghost" type="button" id="resetBtn">Reset to sample</button>
           </div>
           <p class="save-status" id="saveStatus" role="status">Your entries save automatically in this browser.</p>
+          <p class="word-count" id="wordCount" role="status"></p>
         </form>
 
         <div class="demo-preview">
@@ -477,6 +546,59 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
           </div>
         </div>
       </div>
+      <div class="tools" id="tools">
+        <h3>More working tools — try every one</h3>
+        <p class="tools-sub">Wording suggestions, cover letters, share links and version snapshots, running on your builder entries above. Server features are clearly labeled as local simulations: nothing leaves this browser, and no AI service or payment gateway is called.</p>
+        <div class="tools-grid">
+          <div class="tool" id="suggestTool">
+            <span class="sim-tag live-tag">Works in this browser</span>
+            <h4>Wording suggestion tool</h4>
+            <p>Scans your experience lines for weak phrasing and proposes stronger wording from your own text — a local template, not AI. Nothing changes until you accept.</p>
+            <output id="suggestOut">Press “Get a suggestion” and we will check your experience lines.</output>
+            <div class="tool-actions">
+              <button class="tool-btn" type="button" id="suggestGetBtn">Get a suggestion</button>
+              <button class="tool-btn ghost" type="button" id="suggestAcceptBtn" hidden>Accept</button>
+              <button class="tool-btn ghost" type="button" id="suggestRejectBtn" hidden>Reject / next</button>
+            </div>
+          </div>
+          <div class="tool" id="coverTool">
+            <span class="sim-tag live-tag">Works in this browser</span>
+            <h4>Cover letter generator</h4>
+            <p>Builds a cover letter from your real name, title, summary and skills above. Edit it freely, then copy or download. In the full app this is a Pro feature; here it is a free local template.</p>
+            <textarea id="coverOut" rows="9" placeholder="Your generated cover letter will appear here."></textarea>
+            <div class="tool-actions">
+              <button class="tool-btn" type="button" id="coverGenBtn">Generate cover letter</button>
+              <button class="tool-btn ghost" type="button" id="coverCopyBtn">Copy</button>
+              <button class="tool-btn ghost" type="button" id="coverDownloadBtn">Download .txt</button>
+            </div>
+          </div>
+          <div class="tool" id="shareTool">
+            <span class="sim-tag">Local simulation — server feature</span>
+            <h4>Private share link</h4>
+            <p>In the full app, share links use random tokens stored hashed, with expiry, view counts and revocation. This simulation generates a real random token and tracks expiry, views and revocation in this browser only — the link will not open your resume for anyone else.</p>
+            <label style="font-size:13.5px;font-weight:700">Link expires in
+              <select id="shareExpiry"><option value="1">1 day</option><option value="7" selected>7 days</option><option value="30">30 days</option></select>
+            </label>
+            <output id="shareOut">No share link yet. Generate one to see how it works.</output>
+            <div class="tool-actions">
+              <button class="tool-btn" type="button" id="shareGenBtn">Generate share link</button>
+              <button class="tool-btn ghost" type="button" id="shareCopyBtn" hidden>Copy link</button>
+              <button class="tool-btn ghost" type="button" id="sharePreviewBtn" hidden>Preview as recipient</button>
+              <button class="tool-btn danger" type="button" id="shareRevokeBtn" hidden>Revoke link</button>
+            </div>
+          </div>
+          <div class="tool" id="versionTool">
+            <span class="sim-tag live-tag">Works in this browser</span>
+            <h4>Version history snapshots</h4>
+            <p>Save a snapshot of your current entries, then restore it later. Restoring always saves a safety copy of your current entries first. Snapshots stay in this browser.</p>
+            <div class="version-list" id="versionList"></div>
+            <output id="versionOut">No snapshots yet.</output>
+            <div class="tool-actions">
+              <button class="tool-btn" type="button" id="versionSaveBtn">Save snapshot now</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -489,31 +611,37 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
         <h3>Guided wizard + guest draft</h3>
         <p>Answer step by step to build your first resume. Start as a guest — your draft is kept in session and converts to your account when you register.</p>
+        <button class="card-action" type="button" data-feature="wizard">Start the wizard — go to the builder</button>
       </article>
       <article class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
         <h3>Structured fact editors</h3>
         <p>Basics, work history, education, skills and custom sections — with validation and ownership checks on every edit, so your data stays yours.</p>
+        <button class="card-action" type="button" data-feature="editors">Open the editors</button>
       </article>
       <article class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></div>
         <h3>Suggestions you approve</h3>
         <p>Local wording suggestions for bullets, summary and skills, generated from your real inputs. Each one stays pending until you explicitly accept it.</p>
+        <button class="card-action" type="button" data-feature="suggestions">Try the suggestion tool</button>
       </article>
       <article class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
         <h3>Job-description keyword matching</h3>
         <p>Paste a job description to see matched and missing keywords with a local overlap score — clearly labeled, never dressed up as an ATS ranking.</p>
+        <button class="card-action" type="button" data-feature="keyword">Check keyword overlap</button>
       </article>
       <article class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
         <h3>Three layouts, print-ready</h3>
         <p>One-column ATS-friendly layout on Free; classic and modern layouts on Pro. A dedicated print view produces clean PDF output from your browser.</p>
+        <button class="card-action" type="button" data-feature="layouts">Switch layouts now</button>
       </article>
       <article class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
         <h3>Private sharing &amp; version history</h3>
         <p>Share links use random tokens stored hashed, with expiry, view counts and one-click revocation. JSON snapshots restore safely — a safety copy is always kept first.</p>
+        <button class="card-action" type="button" data-feature="sharing">Try share links &amp; snapshots</button>
       </article>
     </div>
 
@@ -521,14 +649,17 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
       <div>
         <h3>Pro cover letters</h3>
         <p>A server-gated generator builds your cover letter from your real resume facts and an optional matched job target.</p>
+        <button class="card-action" type="button" data-feature="cover">Generate a cover letter</button>
       </div>
       <div>
         <h3>Plan quotas, enforced server-side</h3>
         <p>Resume, suggestion, layout, share-link and version limits are checked on pages, API and services — with usage history recorded.</p>
+        <button class="card-action" type="button" data-feature="quotas">See plan limits &amp; quotas</button>
       </div>
       <div>
         <h3>Admin area included</h3>
         <p>Dashboard, user roles and status, audit log and settings. Admins see resume metadata only — never your resume content.</p>
+        <button class="card-action" type="button" data-feature="admin">What admins can see</button>
       </div>
     </div>
   </section>
@@ -541,18 +672,22 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
       <article class="step reveal">
         <h3>Start with the wizard</h3>
         <p>Answer guided questions, or begin as a guest and convert your draft into an account when you register.</p>
+        <button class="card-action" type="button" data-feature="wizard">Start step 1</button>
       </article>
       <article class="step reveal">
         <h3>Improve your wording</h3>
         <p>Review local suggestions for bullets, summary and skills. Accept what helps; rejected wording never appears.</p>
+        <button class="card-action" type="button" data-feature="suggestions">Try step 2</button>
       </article>
       <article class="step reveal">
         <h3>Match the job</h3>
         <p>Paste the job description and close the keyword gaps that genuinely apply to your experience.</p>
+        <button class="card-action" type="button" data-feature="keyword">Try step 3</button>
       </article>
       <article class="step reveal">
         <h3>Print and share</h3>
         <p>Pick a layout, print to PDF from the browser, or send a private share link with expiry and revocation.</p>
+        <button class="card-action" type="button" data-feature="printshare">Try step 4</button>
       </article>
     </div>
   </section>
@@ -562,7 +697,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     <h2 class="reveal">Simple plans, honest limits</h2>
     <p class="section-lede reveal">Start free with everything you need for a strong one-column resume. Upgrade when you want every layout and cover letters.</p>
     <div class="pricing">
-      <article class="plan reveal">
+      <article class="plan reveal" id="planFree">
         <p class="plan-name">Free</p>
         <p class="price">₹0<span>/month</span></p>
         <p class="plan-sub">For building your first polished resume.</p>
@@ -573,9 +708,10 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Browser print / PDF</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 active share link · 10 retained versions</li>
         </ul>
-        <a class="btn btn-outline" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">Start free — get the source</a>
+        <button class="btn btn-outline" type="button" data-plan="free">Select Free — ₹0/month</button>
+        <a class="plan-source" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">Or get the source on GitHub</a>
       </article>
-      <article class="plan pro reveal">
+      <article class="plan pro reveal" id="planPro">
         <span class="pro-tag">Most capable</span>
         <p class="plan-name">Pro</p>
         <p class="price">₹999<span>/month</span></p>
@@ -587,9 +723,11 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cover letter generator</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10 active share links · 1,000 retained versions</li>
         </ul>
-        <a class="btn btn-light" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">Get Pro — view on GitHub</a>
+        <button class="btn btn-light" type="button" data-plan="pro">Select Pro — ₹999/month</button>
+        <a class="plan-source" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder" style="color:#bae6fd">Or view the source on GitHub</a>
       </article>
     </div>
+    <div class="plan-summary" id="planSummary" role="status" aria-live="polite"></div>
     <p class="pricing-note reveal">ResumeForge is self-hosted software. Plan limits are seeded defaults you can edit; no payment gateway is configured out of the box — checkout shows a clear &ldquo;not configured&rdquo; state and never fakes a charge.</p>
   </section>
 
@@ -618,6 +756,10 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
         <summary>What about email and legal pages?</summary>
         <p>Email defaults to a local log file until you configure SMTP, so nothing is silently lost or faked. The bundled privacy and terms pages are placeholders for owner review, not legal advice.</p>
       </details>
+      <details class="reveal" id="faqAdmin">
+        <summary>What can an admin see?</summary>
+        <p>The admin area shows a dashboard, user roles and status, an audit log and settings. Admins see resume metadata only — never your resume content. There is no admin panel in this browser demo because there is no server or account here; it exists in the self-hosted full application.</p>
+      </details>
       <details class="reveal">
         <summary>What do I need to run it?</summary>
         <p>PHP 8.3+ recommended (verified on 8.1+), MySQL 8 or MariaDB 10.6+, and a web server with the <code>public/</code> folder as document root. There are no Composer or npm dependencies — core PHP, PDO prepared statements, semantic HTML, native CSS and vanilla JavaScript only.</p>
@@ -627,7 +769,10 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     <div class="cta reveal">
       <h2>Your experience deserves better wording.</h2>
       <p>Self-host ResumeForge, start with the guest wizard, and keep full control of every line that carries your name.</p>
-      <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">View source on GitHub</a>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn btn-primary" href="#try">Try the working demo</a>
+        <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder">View source on GitHub</a>
+      </div>
     </div>
   </section>
 </main>
@@ -643,6 +788,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
         <p>AI Resume &amp; CV Builder — self-hosted PHP 8 + MySQL, no framework. This page includes a working browser demo; the full application runs on your own hosting.</p>
       </div>
       <nav aria-label="Footer">
+        <a href="#try">Try the demo</a>
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
@@ -653,6 +799,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     <p class="foot-base">Free ₹0/month · Pro ₹999/month · Source: <a href="https://github.com/shubhamgautambagde/ai-resume-and-cv-builder" style="color:#93c5fd">github.com/shubhamgautambagde/ai-resume-and-cv-builder</a></p>
   </div>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -661,24 +808,55 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
 
   /* Layout switcher */
   var sheet = document.getElementById("sheet");
-  var tabs = document.querySelectorAll(".tab");
+  var tabs = document.querySelectorAll(".stage .tab");
   tabs.forEach(function(tab){
     tab.addEventListener("click", function(){
       tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
       tab.setAttribute("aria-selected","true");
       sheet.setAttribute("data-layout", tab.getAttribute("data-layout"));
+      /* Keep the working builder in the same layout */
+      var demoTab = document.querySelector('.demo-tab[data-layout="' + tab.getAttribute("data-layout") + '"]');
+      if (demoTab && demoTab.getAttribute("aria-selected") !== "true") demoTab.click();
     });
   });
 
   /* Accept suggestion demo */
   var acceptBtn = document.getElementById("acceptBtn");
+  var rejectBtn = document.getElementById("rejectBtn");
+  var undoBtn = document.getElementById("undoBtn");
+  var applyBtn = document.getElementById("applyBuilderBtn");
   var bullet = document.getElementById("bullet-1");
   var hint = document.getElementById("acceptHint");
-  acceptBtn.addEventListener("click", function(){
-    bullet.textContent = "Improved the company website\u2019s performance and resolved production bugs, keeping key pages fast and reliable.";
-    acceptBtn.textContent = "Suggestion accepted";
-    acceptBtn.disabled = true;
-    hint.textContent = "Applied only after your click \u2014 exactly how ResumeForge handles every suggestion.";
+  var ORIGINAL = "Worked on the company website and fixed bugs.";
+  var SUGGESTED = "Improved the company website\u2019s performance and resolved production bugs, keeping key pages fast and reliable.";
+  function suggestionState(state){
+    acceptBtn.hidden = state !== "pending";
+    rejectBtn.hidden = state !== "pending";
+    undoBtn.hidden = state === "pending";
+    applyBtn.hidden = state !== "accepted";
+    if (state === "accepted") {
+      bullet.textContent = SUGGESTED;
+      hint.textContent = "Accepted \u2014 applied only after your click, exactly how ResumeForge handles every suggestion. Undo it, or apply the same line in the working builder below.";
+    } else if (state === "rejected") {
+      bullet.textContent = ORIGINAL;
+      hint.textContent = "Rejected \u2014 the suggested wording never appears on the resume. Undo to see the suggestion again.";
+    } else {
+      bullet.textContent = ORIGINAL;
+      hint.textContent = "Nothing changes until you accept. Rejected wording never appears on your resume. This example works \u2014 try it, then use the real suggestion tool in the builder.";
+    }
+  }
+  acceptBtn.addEventListener("click", function(){ suggestionState("accepted"); });
+  rejectBtn.addEventListener("click", function(){ suggestionState("rejected"); });
+  undoBtn.addEventListener("click", function(){ suggestionState("pending"); });
+  applyBtn.addEventListener("click", function(){
+    var exp = document.getElementById("f-experience");
+    var lines = exp.value.split(/\r?\n/);
+    var idx = lines.findIndex(function(l){ return /worked on the company website/i.test(l); });
+    if (idx >= 0) lines[idx] = SUGGESTED; else lines.unshift(SUGGESTED);
+    exp.value = lines.join("\n");
+    exp.dispatchEvent(new Event("input", {bubbles:true}));
+    document.getElementById("try").scrollIntoView({behavior:"smooth"});
+    exp.focus({preventScroll:true});
   });
 
   /* Keyword meter */
@@ -729,6 +907,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     title: "Frontend Developer",
     email: "aarav.example@email.com",
     phone: "+91 98220 00000",
+    location: "Pune, India",
     summary: "Frontend developer with 4 years of experience building fast, responsive web interfaces with JavaScript, HTML and CSS. Focused on clean components, performance and accessible design.",
     experience: "Built reusable JavaScript UI components used across three product pages, cutting duplicate code.\nImproved page load performance and resolved production bugs, keeping key pages fast and reliable.\nPartnered with designers to ship a mobile-first, responsive checkout flow.\nUsed Git and code reviews to deliver features on a weekly release cycle.",
     education: "B.E. Computer Engineering — Example Institute of Technology, Pune",
@@ -736,7 +915,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     jd: "We are hiring a frontend developer with strong JavaScript, HTML and CSS skills. You will build responsive design layouts, reusable components and accessible interfaces. Experience with TypeScript, unit testing, REST APIs and Git is required. Performance optimization and cross-browser testing experience is a plus.",
     layout: "one"
   };
-  var FIELDS = ["name","title","email","phone","summary","experience","education","skills","jd"];
+  var FIELDS = ["name","title","email","phone","location","summary","experience","education","skills","jd"];
   var STOP = {};
   ("the and for with you your our are will have has had this that from they them then than into over under per all any can who whom what when where which while about above after again against because before below between both each few more most other some such only own same too very just should now also work working team role job years year experience required requirements skills skill ability able strong good great plus using use used day days including include includes within across ensure help build building develop development candidate hiring looking seeking position opportunity company business new well high level related field degree equivalent preferred knowledge understanding environment support provide").split(" ").forEach(function(w){ STOP[w]=true; });
 
@@ -786,7 +965,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
       if (raw) {
         var data = JSON.parse(raw);
         var out = {};
-        FIELDS.forEach(function(f){ out[f] = typeof data[f] === "string" ? data[f] : SAMPLE[f]; });
+        FIELDS.forEach(function(f){ out[f] = typeof data[f] === "string" ? data[f] : (f === "location" ? "" : SAMPLE[f]); });
         out.layout = ["one","classic","modern"].indexOf(data.layout) >= 0 ? data.layout : "one";
         return out;
       }
@@ -819,7 +998,7 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     sheet.textContent = "";
     sheet.appendChild(el("p","r-name", v.name || "Your Name"));
     if (v.title) sheet.appendChild(el("p","r-role", v.title));
-    var contact = [v.email, v.phone].filter(Boolean).join("  ·  ");
+    var contact = [v.location, v.email, v.phone].filter(Boolean).join("  ·  ");
     if (contact) sheet.appendChild(el("p","r-contact", contact));
     if (v.summary) {
       sheet.appendChild(el("h4",null,"Summary"));
@@ -846,6 +1025,11 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
       edu.forEach(function(line){ ul2.appendChild(el("li",null,line)); });
       sheet.appendChild(ul2);
     }
+    var wc = document.getElementById("wordCount");
+    if (wc) {
+      var words = [v.summary,v.experience].join(" ").split(/\s+/).filter(Boolean).length;
+      wc.textContent = "Summary + experience: " + words + " words" + (words < 60 ? " — a little thin; add measurable achievements." : words > 320 ? " — quite long; trim to your strongest points." : " — a healthy length for a one-page resume.");
+    }
     /* Keyword overlap */
     var resumeText = [v.name,v.title,v.summary,v.experience,v.education,v.skills].join("\n");
     var result = keywordMatch(resumeText, v.jd);
@@ -861,7 +1045,12 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
     fill.style.width = result.score + "%";
     meter.setAttribute("aria-valuenow", String(result.score));
     result.matched.slice(0,30).forEach(function(k){ matchedEl.appendChild(el("span","hit",k)); });
-    result.missing.slice(0,30).forEach(function(k){ missingEl.appendChild(el("span","miss",k)); });
+    result.missing.slice(0,30).forEach(function(k){
+      var b = el("button","miss kw-add",k + " +");
+      b.type = "button"; b.setAttribute("data-kw", k);
+      b.title = "Add to skills only if you genuinely have this experience";
+      missingEl.appendChild(b);
+    });
     if (!result.matched.length) matchedEl.appendChild(el("span","miss","none yet"));
     if (!result.missing.length) missingEl.appendChild(el("span","hit","none — every keyword is present"));
     noteEl.textContent = result.matched.length + " of " + result.keywords.length + " job-description keywords appear in your resume. Add missing ones only where you genuinely have that experience.";
@@ -873,6 +1062,11 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
   var tabs = document.querySelectorAll(".demo-tab");
   function syncTabs(){
     tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-layout") === layout ? "true" : "false"); });
+    document.querySelectorAll(".stage .tab").forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-layout") === layout ? "true" : "false");
+    });
+    var heroSheet = document.getElementById("sheet");
+    if (heroSheet) heroSheet.setAttribute("data-layout", layout);
   }
   tabs.forEach(function(tab){
     tab.addEventListener("click", function(){
@@ -893,11 +1087,422 @@ footer{margin-top:72px;background:var(--dark);color:var(--on-dark-muted);padding
   });
   form.addEventListener("submit", function(e){ e.preventDefault(); });
   document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  /* API for the extra working tools below */
+  window.ResumeForgeTools = {
+    fields: FIELDS,
+    getValues: function(){ var v={layout:layout}; FIELDS.forEach(function(f){ v[f]=inputs[f].value; }); return v; },
+    setValues: function(v){
+      FIELDS.forEach(function(f){ if (typeof v[f] === "string") inputs[f].value = v[f]; });
+      if (["one","classic","modern"].indexOf(v.layout) >= 0) layout = v.layout;
+      syncTabs(); render(); save();
+    },
+    getLayout: function(){ return layout; },
+    cycleLayout: function(){
+      var order = ["one","classic","modern"];
+      layout = order[(order.indexOf(layout)+1) % order.length];
+      syncTabs(); render(); save(); return layout;
+    },
+    resumeText: function(){
+      var v = {}; FIELDS.forEach(function(f){ v[f] = inputs[f].value.trim(); });
+      var out = [v.name || "Your Name"];
+      if (v.title) out.push(v.title);
+      var c = [v.location, v.email, v.phone].filter(Boolean).join(" | ");
+      if (c) out.push(c);
+      if (v.summary) out.push("", "SUMMARY", v.summary);
+      if (v.experience) out.push("", "EXPERIENCE", lines(v.experience).map(function(l){ return "- " + l; }).join("\n"));
+      if (v.skills) out.push("", "SKILLS", v.skills);
+      if (v.education) out.push("", "EDUCATION", v.education);
+      return out.join("\n");
+    }
+  };
   document.getElementById("resetBtn").addEventListener("click", function(){
     FIELDS.forEach(function(f){ inputs[f].value = SAMPLE[f]; });
     layout = "one"; syncTabs(); render(); save();
     statusEl.innerHTML = "<strong>Sample restored</strong> and saved in this browser.";
   });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var T = window.ResumeForgeTools;
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toastEl.classList.remove("show"); }, 3600);
+  }
+  function go(id, focusId){
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    if (focusId) window.setTimeout(function(){
+      var f = document.getElementById(focusId);
+      if (f) f.focus({preventScroll:true});
+    }, 550);
+  }
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(doneMsg); }
+      catch(e){ toast("Copy failed in this browser — select the text and copy manually."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+    } else fallback();
+  }
+  function download(name, text){
+    var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    window.setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    toast("Downloaded " + name);
+  }
+
+  /* ---- Mobile nav ---- */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+  navToggle.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "Close" : "Menu";
+  });
+  navLinks.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+      navToggle.textContent = "Menu";
+    });
+  });
+
+  /* ---- Hero badges + hero keyword chips ---- */
+  document.querySelectorAll("[data-goto-tool]").forEach(function(b){
+    b.addEventListener("click", function(){ go(b.getAttribute("data-goto-tool")); });
+  });
+  document.querySelectorAll('[data-action="print"]').forEach(function(b){
+    b.addEventListener("click", function(){ go("try"); window.setTimeout(function(){ window.print(); }, 600); });
+  });
+  document.querySelectorAll("[data-hero-kw]").forEach(function(b){
+    b.addEventListener("click", function(){
+      go("try","f-jd");
+      toast('"' + b.getAttribute("data-hero-kw") + '" is missing in the sample. Paste a job description and check your real keyword overlap here — add it only if you genuinely have that experience.');
+    });
+  });
+
+  /* ---- Builder extra actions ---- */
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    copyText(T.resumeText(), "Resume text copied to clipboard.");
+  });
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    var name = (T.getValues().name || "resume").trim().replace(/\s+/g,"-").toLowerCase();
+    download(name + "-resume.txt", T.resumeText());
+  });
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    if (!window.confirm("Clear every field? Your saved entries in this browser will be replaced with blanks. Save a snapshot first if you may want them back.")) return;
+    var blank = {layout:T.getLayout()};
+    T.fields.forEach(function(f){ blank[f] = ""; });
+    T.setValues(blank);
+    toast("All fields cleared. Use Reset to sample to bring the example back.");
+    go("try","f-name");
+  });
+
+  /* ---- Missing keyword chips: add to skills with honest confirm ---- */
+  document.getElementById("kwMissing").addEventListener("click", function(e){
+    var b = e.target.closest("[data-kw]");
+    if (!b) return;
+    var kw = b.getAttribute("data-kw");
+    if (!window.confirm('Add "' + kw + '" to your skills?\n\nOnly do this if you genuinely have experience with it — keyword stuffing backfires in interviews.')) return;
+    var skills = document.getElementById("f-skills");
+    var list = skills.value.split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+    if (!list.some(function(x){ return x.toLowerCase() === kw.toLowerCase(); })) list.push(kw);
+    skills.value = list.join(", ");
+    skills.dispatchEvent(new Event("input",{bubbles:true}));
+    toast('"' + kw + '" added to your skills. Keyword overlap updated.');
+  });
+
+  /* ---- Wording suggestion tool (local template, not AI) ---- */
+  var WEAK = [
+    [/^worked on\s+/i, "Improved "],
+    [/^helped (?:to\s+)?/i, "Contributed to "],
+    [/^responsible for\s+/i, "Owned "],
+    [/^did\s+/i, "Delivered "],
+    [/^made\s+/i, "Built "],
+    [/^was involved in\s+/i, "Drove "],
+    [/^assisted (?:with\s+|in\s+)?/i, "Supported "]
+  ];
+  var pending = null, suggestCursor = 0;
+  var sOut = document.getElementById("suggestOut");
+  var sAccept = document.getElementById("suggestAcceptBtn");
+  var sReject = document.getElementById("suggestRejectBtn");
+  function findSuggestion(){
+    var exp = document.getElementById("f-experience");
+    var lines = exp.value.split(/\r?\n/);
+    for (var n = 0; n < lines.length; n++) {
+      var i = (suggestCursor + n) % lines.length;
+      var line = lines[i].trim();
+      if (!line) continue;
+      for (var w = 0; w < WEAK.length; w++) {
+        if (WEAK[w][0].test(line)) {
+          var improved = line.replace(WEAK[w][0], WEAK[w][1]);
+          improved = improved.charAt(0).toUpperCase() + improved.slice(1);
+          if (!/[.!?]$/.test(improved)) improved += ".";
+          return {index:i, original:line, improved:improved};
+        }
+      }
+      if (line.split(/\s+/).length < 6 && !/^(improved|owned|built|led|delivered|drove|supported|contributed|partnered|shipped|launched|designed|developed|managed|created|reduced|increased|automated)\b/i.test(line)) {
+        return {index:i, original:line, improved:line.replace(/[.!?]*$/,"") + ", delivering measurable results for the team."};
+      }
+    }
+    return null;
+  }
+  document.getElementById("suggestGetBtn").addEventListener("click", function(){
+    pending = findSuggestion();
+    if (!pending) {
+      sOut.textContent = "No weak phrasing found in your experience lines — they already start with strong action verbs. Add a line starting with “Worked on…” or “Responsible for…” to see a suggestion.";
+      sAccept.hidden = true; sReject.hidden = true;
+      return;
+    }
+    sOut.textContent = "Original: " + pending.original + "\nSuggested: " + pending.improved + "\n\nLocal template suggestion from your own words — not AI. Accept to apply it to your experience.";
+    sAccept.hidden = false; sReject.hidden = false;
+  });
+  sAccept.addEventListener("click", function(){
+    if (!pending) return;
+    var exp = document.getElementById("f-experience");
+    var lines = exp.value.split(/\r?\n/);
+    lines[pending.index] = pending.improved;
+    exp.value = lines.join("\n");
+    exp.dispatchEvent(new Event("input",{bubbles:true}));
+    sOut.textContent = "Accepted and applied to your experience. Preview and keyword overlap updated. Get another suggestion anytime.";
+    toast("Suggestion accepted and applied.");
+    pending = null; sAccept.hidden = true; sReject.hidden = true;
+  });
+  sReject.addEventListener("click", function(){
+    if (pending) suggestCursor = pending.index + 1;
+    pending = null; sAccept.hidden = true; sReject.hidden = true;
+    sOut.textContent = "Rejected — your resume is unchanged. Press “Get a suggestion” for the next one.";
+  });
+
+  /* ---- Cover letter generator ---- */
+  var coverOut = document.getElementById("coverOut");
+  document.getElementById("coverGenBtn").addEventListener("click", function(){
+    var v = T.getValues();
+    var name = v.name.trim() || "Your Name";
+    var title = v.title.trim() || "the advertised role";
+    var skills = v.skills.split(",").map(function(x){ return x.trim(); }).filter(Boolean).slice(0,5).join(", ");
+    var today = new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+    var lines = [
+      today, "",
+      "Dear Hiring Manager,", "",
+      "I am writing to apply for the " + title + " position. " + (v.summary.trim() || "My background fits the requirements of this role, and I would welcome the chance to discuss how I can contribute to your team."),
+      "",
+      skills ? "My core skills include " + skills + ". In my recent work I have focused on delivering reliable, measurable results, and I bring the same care to every project I take on." : "In my recent work I have focused on delivering reliable, measurable results, and I bring the same care to every project I take on.",
+      "",
+      "I would be glad to discuss my experience in more detail. Thank you for your time and consideration.",
+      "",
+      "Sincerely,",
+      name
+    ];
+    var contact = [v.location, v.email, v.phone].map(function(x){ return x.trim(); }).filter(Boolean).join(" | ");
+    if (contact) lines.push(contact);
+    coverOut.value = lines.join("\n");
+    toast("Cover letter generated from your builder entries. Edit it before sending.");
+  });
+  document.getElementById("coverCopyBtn").addEventListener("click", function(){
+    if (!coverOut.value.trim()) { toast("Generate the cover letter first."); return; }
+    copyText(coverOut.value, "Cover letter copied to clipboard.");
+  });
+  document.getElementById("coverDownloadBtn").addEventListener("click", function(){
+    if (!coverOut.value.trim()) { toast("Generate the cover letter first."); return; }
+    download("cover-letter.txt", coverOut.value);
+  });
+
+  /* ---- Share link simulation ---- */
+  var SHARE_KEY = "resumeforge-demo-share-v1";
+  var shareOut = document.getElementById("shareOut");
+  var shareCopy = document.getElementById("shareCopyBtn");
+  var sharePreview = document.getElementById("sharePreviewBtn");
+  var shareRevoke = document.getElementById("shareRevokeBtn");
+  function loadShare(){ try { return JSON.parse(window.localStorage.getItem(SHARE_KEY) || "null"); } catch(e){ return null; } }
+  function saveShare(rec){
+    try {
+      if (rec) window.localStorage.setItem(SHARE_KEY, JSON.stringify(rec));
+      else window.localStorage.removeItem(SHARE_KEY);
+    } catch(e){}
+  }
+  function simpleHash(str){
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    return h.toString(16);
+  }
+  function renderShare(){
+    var rec = loadShare();
+    var active = rec && !rec.revoked && Date.now() < rec.expires;
+    shareCopy.hidden = !active; sharePreview.hidden = !active; shareRevoke.hidden = !active;
+    if (!rec) { shareOut.textContent = "No share link yet. Generate one to see how it works."; return; }
+    if (rec.revoked) { shareOut.textContent = "Link revoked. It no longer opens anything — in the full app, revocation takes effect immediately on the server."; return; }
+    if (Date.now() >= rec.expires) { shareOut.textContent = "Link expired on " + new Date(rec.expires).toLocaleString("en-IN") + ". Generate a fresh one if you still need to share."; return; }
+    shareOut.textContent = rec.url + "\n\nExpires: " + new Date(rec.expires).toLocaleString("en-IN") +
+      "\nRecipient views (simulated): " + rec.views +
+      "\nStored token hash (simulation): " + rec.hash +
+      "\n\nHonest limit: this link exists only in this browser. In the self-hosted app the same flow runs on your server, so the link really opens a private resume page.";
+  }
+  document.getElementById("shareGenBtn").addEventListener("click", function(){
+    var token = "";
+    var bytes = new Uint8Array(18);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random()*256);
+    bytes.forEach(function(b){ token += ("0" + b.toString(16)).slice(-2); });
+    var days = parseInt(document.getElementById("shareExpiry").value, 10) || 7;
+    var rec = {
+      url: window.location.href.split("#")[0] + "#shared/" + token,
+      hash: simpleHash(token),
+      expires: Date.now() + days * 86400000,
+      views: 0, revoked: false
+    };
+    saveShare(rec); renderShare();
+    toast("Share link generated (local simulation) — expires in " + days + (days === 1 ? " day." : " days."));
+  });
+  shareCopy.addEventListener("click", function(){
+    var rec = loadShare();
+    if (rec) copyText(rec.url, "Share link copied. Remember: simulation only, it works in this browser.");
+  });
+  sharePreview.addEventListener("click", function(){
+    var rec = loadShare();
+    if (!rec || rec.revoked || Date.now() >= rec.expires) { renderShare(); return; }
+    rec.views += 1; saveShare(rec);
+    shareOut.textContent = "Recipient view #" + rec.views + " — this is what the link holder would see:\n\n" + T.resumeText() +
+      "\n\n(Counted as a view, exactly like the full app. Link expires " + new Date(rec.expires).toLocaleString("en-IN") + ".)";
+  });
+  shareRevoke.addEventListener("click", function(){
+    var rec = loadShare();
+    if (!rec) return;
+    rec.revoked = true; saveShare(rec); renderShare();
+    toast("Share link revoked.");
+  });
+  renderShare();
+
+  /* ---- Version snapshots ---- */
+  var VER_KEY = "resumeforge-demo-versions-v1";
+  var versionList = document.getElementById("versionList");
+  var versionOut = document.getElementById("versionOut");
+  function loadVersions(){ try { return JSON.parse(window.localStorage.getItem(VER_KEY) || "[]"); } catch(e){ return []; } }
+  function saveVersions(list){ try { window.localStorage.setItem(VER_KEY, JSON.stringify(list)); } catch(e){} }
+  function renderVersions(){
+    var list = loadVersions();
+    versionList.textContent = "";
+    if (!list.length) { versionOut.textContent = "No snapshots yet. Save one before a big edit."; return; }
+    versionOut.textContent = list.length + (list.length === 1 ? " snapshot" : " snapshots") + " saved in this browser.";
+    list.forEach(function(item, idx){
+      var row = document.createElement("div");
+      row.className = "version-item";
+      var label = document.createElement("span");
+      label.textContent = item.label;
+      var restore = document.createElement("button");
+      restore.className = "tool-btn ghost"; restore.type = "button"; restore.textContent = "Restore";
+      restore.addEventListener("click", function(){
+        var current = loadVersions();
+        current.unshift({label:"Safety copy — " + new Date().toLocaleString("en-IN"), data:T.getValues()});
+        saveVersions(current.slice(0,20));
+        T.setValues(item.data);
+        renderVersions();
+        versionOut.textContent = "Restored “" + item.label + "”. A safety copy of your previous entries was saved first.";
+        toast("Snapshot restored. Safety copy saved.");
+        go("try");
+      });
+      var del = document.createElement("button");
+      del.className = "tool-btn danger"; del.type = "button"; del.textContent = "Delete";
+      del.addEventListener("click", function(){
+        var current = loadVersions();
+        current.splice(idx,1); saveVersions(current); renderVersions();
+        toast("Snapshot deleted.");
+      });
+      row.appendChild(label); row.appendChild(restore); row.appendChild(del);
+      versionList.appendChild(row);
+    });
+  }
+  document.getElementById("versionSaveBtn").addEventListener("click", function(){
+    var list = loadVersions();
+    list.unshift({label:"Snapshot — " + new Date().toLocaleString("en-IN"), data:T.getValues()});
+    saveVersions(list.slice(0,20)); renderVersions();
+    toast("Snapshot saved in this browser.");
+  });
+  renderVersions();
+
+  /* ---- Feature / step / band card actions ---- */
+  var LAYOUT_NAMES = {one:"One column", classic:"Classic", modern:"Modern"};
+  document.querySelectorAll("[data-feature]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-feature");
+      if (key === "wizard") { go("try","f-name"); toast("Guest draft mode: no account needed. Your entries save in this browser as you type."); }
+      else if (key === "editors") { go("try","f-experience"); toast("Structured editors: basics, summary, experience, education, skills — every field updates the preview live."); }
+      else if (key === "suggestions") { go("suggestTool"); document.getElementById("suggestGetBtn").click(); }
+      else if (key === "keyword") { go("try","f-jd"); toast("Paste a job description here to see matched and missing keywords."); }
+      else if (key === "layouts") {
+        var next = T.cycleLayout();
+        go("try");
+        toast("Layout switched to " + LAYOUT_NAMES[next] + ". All three layouts are previewable in this demo; in the full app, classic and modern are Pro layouts.");
+      }
+      else if (key === "sharing") { go("shareTool"); }
+      else if (key === "cover") { go("coverTool"); document.getElementById("coverGenBtn").click(); }
+      else if (key === "quotas") { go("pricing"); selectPlan(loadPlan() || "free", false); toast("Plan quotas are enforced server-side in the full app. Pick a plan below to see its exact limits."); }
+      else if (key === "admin") {
+        var d = document.getElementById("faqAdmin");
+        d.open = true; go("faqAdmin");
+      }
+      else if (key === "printshare") { go("try"); toast("Use Print / Save PDF in the builder, or generate a private share link in the tools below it."); }
+    });
+  });
+
+  /* ---- Pricing: select plan + honest checkout summary ---- */
+  var PLANS = {
+    free: {name:"Free", price:"₹0/month", card:"planFree",
+      lines:["Up to 3 resumes","15 wording suggestions per month","ATS-friendly one-column layout","Browser print / PDF","1 active share link · 10 retained versions"]},
+    pro: {name:"Pro", price:"₹999/month", card:"planPro",
+      lines:["Unlimited resumes","500 wording suggestions per month","All layouts — one column, classic & modern","Cover letter generator","10 active share links · 1,000 retained versions"]}
+  };
+  var summary = document.getElementById("planSummary");
+  function loadPlan(){ try { return window.localStorage.getItem("resumeforge-demo-plan"); } catch(e){ return null; } }
+  function selectPlan(key, announce){
+    var plan = PLANS[key];
+    if (!plan) return;
+    document.querySelectorAll(".plan").forEach(function(c){ c.classList.remove("selected"); });
+    document.getElementById(plan.card).classList.add("selected");
+    try { window.localStorage.setItem("resumeforge-demo-plan", key); } catch(e){}
+    summary.innerHTML = "";
+    var h = document.createElement("h3");
+    h.textContent = plan.name + " plan selected — " + plan.price;
+    summary.appendChild(h);
+    var ul = document.createElement("p");
+    ul.textContent = "Includes: " + plan.lines.join(" · ") + ".";
+    summary.appendChild(ul);
+    var note = document.createElement("p");
+    note.innerHTML = "<strong>Checkout is not configured in this demo</strong> — no payment gateway is connected, nothing will be charged, and no account is created. That is deliberate: ResumeForge never fakes a payment. In your self-hosted copy you connect your own gateway, or simply edit the seeded plan limits. Meanwhile, every tool in the demo above is free to use.";
+    summary.appendChild(note);
+    var actions = document.createElement("div");
+    actions.className = "demo-actions";
+    var tryBtn = document.createElement("button");
+    tryBtn.className = "demo-btn primary"; tryBtn.type = "button";
+    tryBtn.textContent = "Continue in the free demo";
+    tryBtn.addEventListener("click", function(){ go("try","f-name"); });
+    var src = document.createElement("a");
+    src.className = "demo-btn ghost"; src.style.textDecoration = "none";
+    src.href = "https://github.com/shubhamgautambagde/ai-resume-and-cv-builder";
+    src.textContent = "Get the source on GitHub";
+    actions.appendChild(tryBtn); actions.appendChild(src);
+    summary.appendChild(actions);
+    summary.classList.add("show");
+    if (announce) toast(plan.name + " plan (" + plan.price + ") selected. Checkout is not configured — no charge, see the summary.");
+  }
+  document.querySelectorAll("[data-plan]").forEach(function(btn){
+    btn.addEventListener("click", function(){ selectPlan(btn.getAttribute("data-plan"), true); });
+  });
+  var savedPlan = loadPlan();
+  if (savedPlan && PLANS[savedPlan]) selectPlan(savedPlan, false);
 })();
 </script>
 </body>
